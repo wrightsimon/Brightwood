@@ -65,6 +65,30 @@ public class @Actions : IInputActionCollection, IDisposable
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
                     ""interactions"": """"
+                },
+                {
+                    ""name"": ""DrawSword"",
+                    ""type"": ""Button"",
+                    ""id"": ""54063a26-e8a1-4015-8d44-a8119d84f365"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """"
+                },
+                {
+                    ""name"": ""DrawBow"",
+                    ""type"": ""Button"",
+                    ""id"": ""979ef442-8006-4a11-b67d-7450db530f7c"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """"
+                },
+                {
+                    ""name"": ""Sheathe"",
+                    ""type"": ""Button"",
+                    ""id"": ""f5ffcaf9-aebe-4a62-992b-f17803026f95"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """"
                 }
             ],
             ""bindings"": [
@@ -243,6 +267,39 @@ public class @Actions : IInputActionCollection, IDisposable
                     ""action"": ""Dodge"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f61e713f-3a0e-44ce-a444-07de3454ffc9"",
+                    ""path"": ""<Keyboard>/1"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""DrawSword"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""94f200a3-7db2-4717-9c51-6ee087e8bebe"",
+                    ""path"": ""<Keyboard>/2"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""DrawBow"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""57bf228c-1b94-41d1-abb8-7246e76b8a28"",
+                    ""path"": ""<Keyboard>/x"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Sheathe"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -285,6 +342,9 @@ public class @Actions : IInputActionCollection, IDisposable
         m_Player_Attack = m_Player.FindAction("Attack", throwIfNotFound: true);
         m_Player_Aim = m_Player.FindAction("Aim", throwIfNotFound: true);
         m_Player_Dodge = m_Player.FindAction("Dodge", throwIfNotFound: true);
+        m_Player_DrawSword = m_Player.FindAction("DrawSword", throwIfNotFound: true);
+        m_Player_DrawBow = m_Player.FindAction("DrawBow", throwIfNotFound: true);
+        m_Player_Sheathe = m_Player.FindAction("Sheathe", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -340,6 +400,9 @@ public class @Actions : IInputActionCollection, IDisposable
     private readonly InputAction m_Player_Attack;
     private readonly InputAction m_Player_Aim;
     private readonly InputAction m_Player_Dodge;
+    private readonly InputAction m_Player_DrawSword;
+    private readonly InputAction m_Player_DrawBow;
+    private readonly InputAction m_Player_Sheathe;
     public struct PlayerActions
     {
         private @Actions m_Wrapper;
@@ -350,6 +413,9 @@ public class @Actions : IInputActionCollection, IDisposable
         public InputAction @Attack => m_Wrapper.m_Player_Attack;
         public InputAction @Aim => m_Wrapper.m_Player_Aim;
         public InputAction @Dodge => m_Wrapper.m_Player_Dodge;
+        public InputAction @DrawSword => m_Wrapper.m_Player_DrawSword;
+        public InputAction @DrawBow => m_Wrapper.m_Player_DrawBow;
+        public InputAction @Sheathe => m_Wrapper.m_Player_Sheathe;
         public InputActionMap Get() { return m_Wrapper.m_Player; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -377,6 +443,15 @@ public class @Actions : IInputActionCollection, IDisposable
                 @Dodge.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnDodge;
                 @Dodge.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnDodge;
                 @Dodge.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnDodge;
+                @DrawSword.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnDrawSword;
+                @DrawSword.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnDrawSword;
+                @DrawSword.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnDrawSword;
+                @DrawBow.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnDrawBow;
+                @DrawBow.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnDrawBow;
+                @DrawBow.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnDrawBow;
+                @Sheathe.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnSheathe;
+                @Sheathe.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnSheathe;
+                @Sheathe.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnSheathe;
             }
             m_Wrapper.m_PlayerActionsCallbackInterface = instance;
             if (instance != null)
@@ -399,6 +474,15 @@ public class @Actions : IInputActionCollection, IDisposable
                 @Dodge.started += instance.OnDodge;
                 @Dodge.performed += instance.OnDodge;
                 @Dodge.canceled += instance.OnDodge;
+                @DrawSword.started += instance.OnDrawSword;
+                @DrawSword.performed += instance.OnDrawSword;
+                @DrawSword.canceled += instance.OnDrawSword;
+                @DrawBow.started += instance.OnDrawBow;
+                @DrawBow.performed += instance.OnDrawBow;
+                @DrawBow.canceled += instance.OnDrawBow;
+                @Sheathe.started += instance.OnSheathe;
+                @Sheathe.performed += instance.OnSheathe;
+                @Sheathe.canceled += instance.OnSheathe;
             }
         }
     }
@@ -429,5 +513,8 @@ public class @Actions : IInputActionCollection, IDisposable
         void OnAttack(InputAction.CallbackContext context);
         void OnAim(InputAction.CallbackContext context);
         void OnDodge(InputAction.CallbackContext context);
+        void OnDrawSword(InputAction.CallbackContext context);
+        void OnDrawBow(InputAction.CallbackContext context);
+        void OnSheathe(InputAction.CallbackContext context);
     }
 }

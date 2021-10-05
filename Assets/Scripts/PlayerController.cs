@@ -13,6 +13,8 @@ public class PlayerController : MonoBehaviour
 
     int isWalkingHash;
     int isRunningHash;
+    int swordDrawnHash;
+    int bowDrawnHash;
 
     public float speed = 6.0f;
     public float rotateSpeed = 1.0f;
@@ -35,6 +37,8 @@ public class PlayerController : MonoBehaviour
 
         isWalkingHash = Animator.StringToHash("IsWalking");
         isRunningHash = Animator.StringToHash("IsRunning");
+        swordDrawnHash = Animator.StringToHash("SwordDrawn");
+        bowDrawnHash = Animator.StringToHash("BowDrawn");
 
         _input.Player.Move.started += OnMovementInput;
         _input.Player.Move.canceled += OnMovementInput;
@@ -44,6 +48,9 @@ public class PlayerController : MonoBehaviour
         _input.Player.Look.performed += ctx => Look(ctx.ReadValue<Vector2>());
         _input.Player.Attack.performed += ctx => Attack();
         _input.Player.Aim.performed += ctx => Aim();
+        _input.Player.DrawSword.performed += DrawSword;
+        _input.Player.DrawBow.performed += DrawBow;
+        _input.Player.Sheathe.performed += Sheathe;
     }
 
     void OnEnable()
@@ -157,5 +164,33 @@ public class PlayerController : MonoBehaviour
     void Aim()
     {
 
+    } 
+
+    void DrawSword(InputAction.CallbackContext ctx)
+    {
+        if (!_animator.GetBool(bowDrawnHash))
+        {
+            _animator.SetBool(swordDrawnHash, true);
+        }
+    }
+
+    void DrawBow(InputAction.CallbackContext ctx)
+    {
+        if (!_animator.GetBool(swordDrawnHash))
+        {
+            _animator.SetBool(bowDrawnHash, true);
+        }
+    }
+
+    void Sheathe(InputAction.CallbackContext ctx)
+    {
+        if (_animator.GetBool(bowDrawnHash))
+        {
+            _animator.SetBool(bowDrawnHash, false);
+        }
+        else if (_animator.GetBool(swordDrawnHash))
+        {
+            _animator.SetBool(swordDrawnHash, false);
+        }
     }
 }
