@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8682960982130552471}
   - component: {fileID: 5705999803976573234}
   - component: {fileID: 7551199426797639160}
-  - component: {fileID: 9154316655907211646}
+  - component: {fileID: 6213149157199475951}
   m_Layer: 0
   m_Name: treeHighCrooked
   m_TagString: Untagged
@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 8343977890228450349}
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 5, y: 5, z: 5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -60,8 +60,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -8067726398312463513, guid: c24d4a234642b534db65f4a8b5859f4a, type: 3}
-  - {fileID: -7796859627820213912, guid: c24d4a234642b534db65f4a8b5859f4a, type: 3}
+  - {fileID: 2100000, guid: 81085cba1fdd37a478ba046c2abb18ea, type: 2}
+  - {fileID: 2100000, guid: 2c2bc5cf18d8b0f47821878856d9025f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -83,8 +83,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &9154316655907211646
-MeshCollider:
+--- !u!136 &6213149157199475951
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -93,7 +93,7 @@ MeshCollider:
   m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  serializedVersion: 4
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 6223580315037445221, guid: c24d4a234642b534db65f4a8b5859f4a, type: 3}
+  m_Radius: 0.56691945
+  m_Height: 9.404742
+  m_Direction: 1
+  m_Center: {x: 0, y: 4.215368, z: 0.010184407}
