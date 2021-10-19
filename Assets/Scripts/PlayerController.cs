@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(PlayerInput))]
+[DisallowMultipleComponent]
 public class PlayerController : MonoBehaviour
 {
     // declare reference variables
@@ -21,20 +23,19 @@ public class PlayerController : MonoBehaviour
     public float rotateSpeed = 1.0f;
     public float runMultiplier = 3.0f;
     public float jumpHeight = 3.0f;
-    public float gravity = -9.81f;
+    
 
-    // variables to store playyer input values
+    // variables to store player input values
     Vector2 currentMovementInput;
     Vector3 currentMovement;
     Vector3 currentRunMovement;
     Vector3 velocity;
     bool isMovementPressed;
     bool isRunPressed;
-    bool isJumpPressed = false;
+    bool isJumpPressed;
     bool isAimPressed = false;
-    bool isInteractPressed = false;
-    public bool isTouchingInteractable = false;
     float turnSmoothVelocity;
+    float gravity = -9.81f;
 
     private bool interactBroadcast;
 
@@ -56,26 +57,25 @@ public class PlayerController : MonoBehaviour
         _input.Player.Move.started += OnMovementInput;
         _input.Player.Move.canceled += OnMovementInput;
         _input.Player.Move.performed += OnMovementInput;
-        _input.Player.Run.started += OnRun;
-        _input.Player.Run.canceled += OnRun;
-        _input.Player.Jump.started += OnJump;
-        _input.Player.Jump.canceled += OnJump;
-        _input.Player.Jump.performed += OnJump;
-        _input.Player.Interact.started += OnInteract;
-        _input.Player.Interact.canceled += OnInteract;
-        _input.Player.Interact.performed += OnInteract;
-        _input.Player.Look.performed += ctx => Look(ctx.ReadValue<Vector2>());
-        _input.Player.Attack.performed += ctx => Attack();
-        _input.Player.Aim.started += OnAim;
-        _input.Player.Aim.canceled += OnAim;
-        _input.Player.Aim.performed += OnAim;
+        _input.Player.Run.started += OnRunInput;
+        _input.Player.Run.performed += OnRunInput;
+        _input.Player.Run.canceled += OnRunInput;
+        _input.Player.Jump.started += OnJumpInput;
+        _input.Player.Jump.canceled += OnJumpInput;
+        _input.Player.Jump.performed += OnJumpInput;
+        _input.Player.Aim.started += OnAimInput;
+        _input.Player.Aim.canceled += OnAimInput;
+        _input.Player.Aim.performed += OnAimInput;
         _input.Player.DrawSword.performed += DrawSword;
         _input.Player.DrawBow.performed += DrawBow;
         _input.Player.Sheathe.performed += Sheathe;
+
+        Debug.Log("I have reached the end of Awake");
     }
 
     void OnEnable()
     {
+        Debug.Log("I have reached the beginning of OnEnable()");
         _input.Player.Enable();
     }
 
@@ -87,12 +87,9 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         HandleAnimation();
-        HandleInteraction();
+        HandleGravity();
 
-        if (isRunPressed)
-        {
-            Move(currentRunMovement);
-        } else if (isMovementPressed) {
+        if (isMovementPressed) {
             Move(currentMovement);
         }
     }
@@ -103,34 +100,28 @@ public class PlayerController : MonoBehaviour
         currentMovement.x = currentMovementInput.x;
         currentMovement.z = currentMovementInput.y;
         currentRunMovement.x = currentMovementInput.x * runMultiplier;
-        currentRunMovement.y = currentMovementInput.x * runMultiplier;
+        currentRunMovement.z = currentMovementInput.y * runMultiplier;
         isMovementPressed = currentMovementInput.x != 0 || currentMovementInput.y != 0;
     }
 
-    void OnRun(InputAction.CallbackContext ctx)
+    void OnRunInput(InputAction.CallbackContext ctx)
     {
         isRunPressed = ctx.ReadValueAsButton();
     }
 
-    void OnJump(InputAction.CallbackContext ctx)
+    void OnJumpInput(InputAction.CallbackContext ctx)
     {
+        Debug.Log("I'm trying to jump!");
         if (_controller.isGrounded)
         {
-           
-            Debug.Log(currentMovement.y);
+            Debug.Log("I'm on the ground!");
             isJumpPressed = ctx.ReadValueAsButton();
-            Debug.Log("I'm trying to jump!");
         }
     }
 
-    void OnAim(InputAction.CallbackContext ctx)
+    void OnAimInput(InputAction.CallbackContext ctx)
     {
         isAimPressed = ctx.ReadValueAsButton();
-    }
-
-    void OnInteract(InputAction.CallbackContext ctx)
-    {
-        isInteractPressed = ctx.ReadValueAsButton();
     }
 
     void HandleAnimation()
@@ -184,30 +175,14 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    void HandleInteraction()
-    {
-        if (isInteractPressed && isTouchingInteractable)
-        {
-            SetInteractBroadcast(isInteractPressed);
+    void HandleGravity() {
+        velocity.y += gravity * Time.deltaTime;
+        
+        if (!_controller.isGrounded) {
+            velocity.y = 0;
         }
-    }
 
-    void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Interactable"))
-        {
-            isTouchingInteractable = true;
-        }
-    }
-
-    void SetInteractBroadcast(bool boolean)
-    {
-        interactBroadcast = boolean;
-    }
-
-    public bool GetInteractBroadcast()
-    {
-        return interactBroadcast; 
+        _controller.Move(velocity * Time.deltaTime);
     }
 
     void Move(Vector3 direction)
@@ -231,9 +206,10 @@ public class PlayerController : MonoBehaviour
             
         if (isJumpPressed)
         {
-        currentMovement.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+            velocity.y = Mathf.Sqrt(jumpHeight * -3.0f * gravity);
         }
-        velocity.y += gravity * Time.deltaTime;
+
+        //velocity.y += gravity * Time.deltaTime;
         _controller.Move(velocity * Time.deltaTime);
         
     }

@@ -40,7 +40,6 @@ GameObject:
   m_Component:
   - component: {fileID: 860229187242100576}
   - component: {fileID: 6705869980732284186}
-  - component: {fileID: 594216135799788524}
   - component: {fileID: 5724877351650629530}
   - component: {fileID: 4766930651390141267}
   - component: {fileID: 5300464791392243412}
@@ -91,28 +90,6 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
---- !u!195 &594216135799788524
-NavMeshAgent:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 52905543522409946}
-  m_Enabled: 1
-  m_AgentTypeID: 0
-  m_Radius: 0.5
-  m_Speed: 4000
-  m_Acceleration: 6
-  avoidancePriority: 50
-  m_AngularSpeed: 10
-  m_StoppingDistance: 0
-  m_AutoTraverseOffMeshLink: 0
-  m_AutoBraking: 1
-  m_AutoRepath: 1
-  m_Height: 2
-  m_BaseOffset: -0.01
-  m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 1
 --- !u!114 &5724877351650629530
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -137,7 +114,63 @@ MonoBehaviour:
   m_ControlsChangedEvent:
     m_PersistentCalls:
       m_Calls: []
-  m_ActionEvents: []
+  m_ActionEvents:
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 52905543522409946}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 45f4c781-c884-4ce3-bde7-d99f94d04a57
+    m_ActionName: Player/Move[/Keyboard/w,/Keyboard/s,/Keyboard/a,/Keyboard/d]
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 46f8ea5d-74f3-44ac-b574-434ff8baeabc
+    m_ActionName: Player/Jump[/Keyboard/space]
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: afe8ed85-e672-4645-a9f1-0d5afc3ab123
+    m_ActionName: Player/Run[/Keyboard/leftShift]
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: a7625c4c-fe5a-4051-b86e-5032c107dd68
+    m_ActionName: Player/Interact[/Keyboard/e]
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 25ec9b29-9d64-4f52-b934-bad439f6de93
+    m_ActionName: Player/Look[/Mouse/delta]
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: c376ec4a-0056-4537-95bb-4388f4888881
+    m_ActionName: Player/Attack[/Mouse/leftButton]
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 34ee81b5-b51a-45e6-8918-fd65b1d3231b
+    m_ActionName: Player/Aim[/Mouse/rightButton]
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 94e5c337-2a16-467c-832b-382f06636776
+    m_ActionName: Player/Dodge[/Keyboard/b]
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 54063a26-e8a1-4015-8d44-a8119d84f365
+    m_ActionName: Player/DrawSword[/Keyboard/1]
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 979ef442-8006-4a11-b67d-7450db530f7c
+    m_ActionName: Player/DrawBow[/Keyboard/2]
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: f5ffcaf9-aebe-4a62-992b-f17803026f95
+    m_ActionName: Player/Sheathe[/Keyboard/x]
   m_NeverAutoSwitchControlSchemes: 1
   m_DefaultControlScheme: Keyboard&Mouse
   m_DefaultActionMap: Player
@@ -272,11 +305,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9c35c229d26c0e4d833a4bc500aa708, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cam: {fileID: 0}
+  camTrans: {fileID: 0}
   speed: 6
   rotateSpeed: 0.01
   runMultiplier: 3
-  gravity: -9.81
+  jumpHeight: 3
 --- !u!1 &150011214191675902
 GameObject:
   m_ObjectHideFlags: 0
