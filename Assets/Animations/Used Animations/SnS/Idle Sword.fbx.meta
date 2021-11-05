@@ -14,7 +14,7 @@ ModelImporter:
     second: Sword Idle (2)
   - first:
       74: -2626660587708964523
-    second: Sword Idle (3)
+    second: Idle_Sword
   externalObjects: {}
   materials:
     materialImportMode: 2
@@ -131,7 +131,7 @@ ModelImporter:
       maskSource: {instanceID: 0}
       additiveReferencePoseFrame: 0
     - serializedVersion: 16
-      name: Sword Idle (3)
+      name: Idle_Sword
       takeName: mixamo.com
       internalID: 0
       firstFrame: 0
@@ -144,9 +144,9 @@ ModelImporter:
       hasAdditiveReferencePose: 0
       loopTime: 0
       loopBlend: 0
-      loopBlendOrientation: 0
-      loopBlendPositionY: 0
-      loopBlendPositionXZ: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
       keepOriginalOrientation: 0
       keepOriginalPositionY: 1
       keepOriginalPositionXZ: 0

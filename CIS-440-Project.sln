@@ -3,17 +3,17 @@ Microsoft Visual Studio Solution File, Format Version 11.00
 # Visual Studio 2010
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp", "Assembly-CSharp.csproj", "{9235f72f-c231-7cd1-6c68-543364597c9d}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NavMeshComponentsExamples", "NavMeshComponentsExamples.csproj", "{168e5e7e-e525-3d25-a5db-9d0f78f7d15d}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NavMeshComponentsTestsPlaymode", "NavMeshComponentsTestsPlaymode.csproj", "{a14233d6-ed77-cf57-6a3a-55b235a6f106}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NavMeshComponentsExamples", "NavMeshComponentsExamples.csproj", "{168e5e7e-e525-3d25-a5db-9d0f78f7d15d}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NavMeshComponents", "NavMeshComponents.csproj", "{56d82146-16c9-d721-3e2b-fffd0ba63557}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp-Editor", "Assembly-CSharp-Editor.csproj", "{05a69065-5be3-f43f-2965-47726cc96c46}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NavMeshComponentsTestsEditmode", "NavMeshComponentsTestsEditmode.csproj", "{1974afc4-814a-104f-a90b-377ccd20f6bd}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NavMeshComponentsEditor", "NavMeshComponentsEditor.csproj", "{91f27591-9f90-fd43-a0f6-9632f901c52a}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NavMeshComponentsTestsEditmode", "NavMeshComponentsTestsEditmode.csproj", "{1974afc4-814a-104f-a90b-377ccd20f6bd}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp-Editor", "Assembly-CSharp-Editor.csproj", "{05a69065-5be3-f43f-2965-47726cc96c46}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NavMeshComponentsExamplesEditor", "NavMeshComponentsExamplesEditor.csproj", "{fbf71b54-73bf-7554-5a6f-17c2705ddfd9}"
 EndProject
@@ -24,18 +24,18 @@ Global
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{9235f72f-c231-7cd1-6c68-543364597c9d}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{9235f72f-c231-7cd1-6c68-543364597c9d}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{168e5e7e-e525-3d25-a5db-9d0f78f7d15d}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{168e5e7e-e525-3d25-a5db-9d0f78f7d15d}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{a14233d6-ed77-cf57-6a3a-55b235a6f106}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{a14233d6-ed77-cf57-6a3a-55b235a6f106}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{168e5e7e-e525-3d25-a5db-9d0f78f7d15d}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{168e5e7e-e525-3d25-a5db-9d0f78f7d15d}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{56d82146-16c9-d721-3e2b-fffd0ba63557}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{56d82146-16c9-d721-3e2b-fffd0ba63557}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{05a69065-5be3-f43f-2965-47726cc96c46}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{05a69065-5be3-f43f-2965-47726cc96c46}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{91f27591-9f90-fd43-a0f6-9632f901c52a}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{91f27591-9f90-fd43-a0f6-9632f901c52a}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1974afc4-814a-104f-a90b-377ccd20f6bd}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{1974afc4-814a-104f-a90b-377ccd20f6bd}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{91f27591-9f90-fd43-a0f6-9632f901c52a}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{91f27591-9f90-fd43-a0f6-9632f901c52a}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{05a69065-5be3-f43f-2965-47726cc96c46}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{05a69065-5be3-f43f-2965-47726cc96c46}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{fbf71b54-73bf-7554-5a6f-17c2705ddfd9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{fbf71b54-73bf-7554-5a6f-17c2705ddfd9}.Debug|Any CPU.Build.0 = Debug|Any CPU
 	EndGlobalSection

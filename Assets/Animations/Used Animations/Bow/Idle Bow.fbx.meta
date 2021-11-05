@@ -5,7 +5,7 @@ ModelImporter:
   internalIDToNameTable:
   - first:
       74: -203655887218126122
-    second: Idle Bow
+    second: Idle_Bow
   - first:
       74: 2203670741053005806
     second: Idle Bow (1)
@@ -38,7 +38,7 @@ ModelImporter:
     extraUserProperties: []
     clipAnimations:
     - serializedVersion: 16
-      name: Idle Bow
+      name: Idle_Bow
       takeName: mixamo.com
       internalID: 0
       firstFrame: 0
