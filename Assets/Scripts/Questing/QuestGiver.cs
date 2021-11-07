@@ -9,7 +9,7 @@ public class QuestGiver : NPC
     bool helped;
 
     [SerializeField]
-    private GameObject quests;
+    private GameObject questManager;
     [SerializeField]
     private string questType;
 
@@ -42,7 +42,8 @@ public class QuestGiver : NPC
 
     void AssignQuest() {
         assignedQuest = true;
-        quest = (Quest)quests.AddComponent(System.Type.GetType(questType));
+        questManager = GameObject.Find("Quest Manager");    //TODO fix this.
+        quest = (Quest)questManager.AddComponent(System.Type.GetType(questType));
     }
 
     void CheckQuest() {
