@@ -4,5 +4,8 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/Willowdale.unity
+    guid: c1709f5dfaf2d394db5c279e8dfe48f3
   m_configObjects: {}

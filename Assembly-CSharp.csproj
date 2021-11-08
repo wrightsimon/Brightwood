@@ -36,20 +36,88 @@
     <ImplicitlyExpandDesignTimeFacades>false</ImplicitlyExpandDesignTimeFacades>
   </PropertyGroup>
   <ItemGroup>
-     <Compile Include="Assets\Scripts\IKFootSolver.cs" />
-     <Compile Include="Assets\Actions.cs" />
-     <Compile Include="Assets\Scripts\Interactable.cs" />
-     <Compile Include="Assets\Scripts\PlayerController.cs" />
-     <Compile Include="Assets\Scripts\DoorController.cs" />
-     <Compile Include="Assets\Scripts\TerrainGenerator.cs" />
-     <Compile Include="Assets\LowPolyWater_Pack\Scripts\LowPolyWater.cs" />
-     <Compile Include="Assets\Scripts\CreatureController.cs" />
      <Compile Include="Assets\Scripts\CreatureGenerator.cs" />
+     <Compile Include="Assets\Scripts\Spawner.cs" />
+     <Compile Include="Assets\Scripts\Questing\PlayerQuestTracker.cs" />
+     <Compile Include="Assets\Scripts\Items\Item.cs" />
+     <Compile Include="Assets\Scripts\Questing\Goal.cs" />
+     <Compile Include="Assets\Scripts\Combat\PlayerWeaponController.cs" />
+     <Compile Include="Assets\Scripts\Questing\Quest.cs" />
+     <Compile Include="Assets\Actions.cs" />
+     <Compile Include="Assets\Scripts\Items\Bow.cs" />
+     <Compile Include="Assets\Scripts\Items\ItemInteractable.cs" />
+     <Compile Include="Assets\Scripts\Items\Sword.cs" />
+     <Compile Include="Assets\Scripts\Enemy.cs" />
+     <Compile Include="Assets\Scripts\BrackeysQuest.cs" />
+     <Compile Include="Assets\Scripts\UI\HealthBar.cs" />
+     <Compile Include="Assets\LowPolyWater_Pack\Scripts\LowPolyWater.cs" />
+     <Compile Include="Assets\Scripts\Combat\CombatController.cs" />
+     <Compile Include="Assets\Scripts\IEnemy.cs" />
+     <Compile Include="Assets\Scripts\Items\IWeapon.cs" />
+     <Compile Include="Assets\Scripts\StatisticBonus.cs" />
+     <Compile Include="Assets\Scripts\PlayerController.cs" />
+     <Compile Include="Assets\Scripts\CreatureController.cs" />
+     <Compile Include="Assets\Scripts\ActCollider.cs" />
+     <Compile Include="Assets\Scripts\BrackeysQuestGiver.cs" />
+     <Compile Include="Assets\Scripts\Items\Arrow.cs" />
+     <Compile Include="Assets\Scripts\Questing\KillGoal.cs" />
+     <Compile Include="Assets\Scripts\Questing\QuestGoal.cs" />
+     <Compile Include="Assets\Scripts\CharacterStats.cs" />
+     <Compile Include="Assets\Scripts\PlayerLevel.cs" />
+     <Compile Include="Assets\Scripts\Questing\QuestGiver.cs" />
+     <Compile Include="Assets\Scripts\CombatEvents.cs" />
+     <Compile Include="Assets\Scripts\UI\Billboard.cs" />
+     <Compile Include="Assets\Scripts\Interactable.cs" />
+     <Compile Include="Assets\Scripts\Dialogue\Dialogue.cs" />
+     <Compile Include="Assets\Scripts\BaseStatistic.cs" />
+     <Compile Include="Assets\Scripts\DoorController.cs" />
+     <Compile Include="Assets\Scripts\Health.cs" />
+     <Compile Include="Assets\Scripts\Player.cs" />
+     <Compile Include="Assets\Scripts\Items\InventoryController.cs" />
+     <Compile Include="Assets\Scripts\HateCollider.cs" />
+     <Compile Include="Assets\Scripts\Dialogue\DialogueManager.cs" />
+     <Compile Include="Assets\Scripts\Dialogue\DialogueTrigger.cs" />
+     <Compile Include="Assets\Scripts\NPC.cs" />
+     <Compile Include="Assets\Scripts\Questing\Quests\KillQuest.cs" />
+     <Compile Include="Assets\Scripts\Items\IProjectileWeapon.cs" />
+     <Compile Include="Assets\Scripts\TerrainGenerator.cs" />
+     <Compile Include="Assets\Scripts\UI\UIEventHandler.cs" />
+     <Compile Include="Assets\Scripts\UI\AttributesPanel.cs" />
+     <Compile Include="Assets\Scripts\Menu.cs" />
+     <Compile Include="Assets\Scripts\Items\IConsumable.cs" />
+     <Compile Include="Assets\Scripts\Items\Consumable.cs" />
+     <Compile Include="Assets\Scripts\Items\PlayerConsumableController.cs" />
+     <Compile Include="Assets\Scripts\Items\ItemDatabase.cs" />
+     <Compile Include="Assets\Scripts\UI\InventoryUI.cs" />
+     <Compile Include="Assets\InventoryUIItem.cs" />
+     <Compile Include="Assets\Scripts\UI\InventoryUIDetails.cs" />
      <None Include="Assets\Samples\Terrain Tools\0.1.0-preview\Terrain Assets\ThirdPartyNotices.txt" />
+     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
+     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Overlay.shader" />
+     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap.shader" />
+     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Mobile.cginc" />
+     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD.shader" />
+     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface-Mobile.shader" />
      <None Include="Assets\LowPolyWater_Pack\Shaders\WaterShaded.shader" />
      <None Include="Assets\Models\Kenney\License.txt" />
+     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface.shader" />
      <None Include="Assets\LowPolyWater_Pack\LowPoly Island\Credits.txt" />
+     <None Include="Assets\TextMesh Pro\Sprites\EmojiOne Attribution.txt" />
+     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap-Custom-Atlas.shader" />
+     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF.shader" />
+     <None Include="Assets\Sprites\uipack_rpg_sheet.xml" />
+     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile SSD.shader" />
+     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Leading Characters.txt" />
+     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Properties.cginc" />
      <None Include="Assets\Animatic Script.txt" />
+     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Surface.cginc" />
+     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Following Characters.txt" />
+     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Masking.shader" />
+     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF Overlay.shader" />
+     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap-Mobile.shader" />
+     <None Include="Assets\TextMesh Pro\Fonts\LiberationSans - OFL.txt" />
+     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile.shader" />
+     <None Include="Assets\TextMesh Pro\Shaders\TMP_Sprite.shader" />
     <Reference Include="UnityEngine">
         <HintPath>C:\Program Files\Unity\Hub\Editor\2020.3.19f1\Editor\Data\Managed\UnityEngine\UnityEngine.dll</HintPath>
     </Reference>
@@ -283,6 +351,9 @@
     </Reference>
     <Reference Include="Unity.Analytics.Tracker">
         <HintPath>C:\Users\wrigh\Documents\Unity\Unity3D\CIS-440-Project\Library\PackageCache\com.unity.analytics@3.6.11\Unity.Analytics.Tracker.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+        <HintPath>C:\Users\wrigh\Documents\Unity\Unity3D\CIS-440-Project\Assets\UnityPackages\JsonNet-Lite\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="netstandard">
         <HintPath>C:\Program Files\Unity\Hub\Editor\2020.3.19f1\Editor\Data\NetStandard\ref\2.0.0\netstandard.dll</HintPath>
@@ -778,10 +849,6 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="NavMeshComponentsExamples.csproj">
-      <Project>{168e5e7e-e525-3d25-a5db-9d0f78f7d15d}</Project>
-      <Name>NavMeshComponentsExamples</Name>
-    </ProjectReference>
     <ProjectReference Include="NavMeshComponents.csproj">
       <Project>{56d82146-16c9-d721-3e2b-fffd0ba63557}</Project>
       <Name>NavMeshComponents</Name>
@@ -789,6 +856,10 @@
     <ProjectReference Include="NavMeshComponentsEditor.csproj">
       <Project>{91f27591-9f90-fd43-a0f6-9632f901c52a}</Project>
       <Name>NavMeshComponentsEditor</Name>
+    </ProjectReference>
+    <ProjectReference Include="NavMeshComponentsExamples.csproj">
+      <Project>{168e5e7e-e525-3d25-a5db-9d0f78f7d15d}</Project>
+      <Name>NavMeshComponentsExamples</Name>
     </ProjectReference>
     <ProjectReference Include="NavMeshComponentsExamplesEditor.csproj">
       <Project>{fbf71b54-73bf-7554-5a6f-17c2705ddfd9}</Project>

@@ -12,26 +12,31 @@ public class CreatureController : MonoBehaviour
     // declare reference variables
     NavMeshAgent _agent;
     Animator _animator;
+    Enemy _enemy;
+
     int isWalkingHash;
     int isRunningHash;
     int isEatingHash;
 
-    public float eyeSight = 6.0f;
+    public bool afraid;
+    public bool aggressive;
+    public float moveRange = 10.0f;
 
     // variables to store player input values
     Vector3 destination;
     bool isBusy = false;
 
     void OnDrawGizmosSelected() {
-        // Draw a sphere that denotes sight range
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, eyeSight);
+        //Draw a sphere that denotes move range
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireSphere(transform.position, moveRange);
     }
 
     void Awake() {
         // initially set reference variables
         _agent = GetComponent<NavMeshAgent>();
         _animator = GetComponent<Animator>();
+        _enemy = GetComponent<Enemy>();
 
         // set the parameter hash references
         isWalkingHash = Animator.StringToHash("isWalking");
@@ -42,14 +47,15 @@ public class CreatureController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        CheckLocation();
+        // if walking, check if at final location
+        if (_animator.GetBool(isWalkingHash)) { CheckLocation(); }
         if (!isBusy) {
             int actionNum = Random.Range(1, 3);
-            Debug.Log(actionNum);
             DoSomething(actionNum);
         }
     }
 
+    // check distance from final location. If close, stop walking and become available.
     void CheckLocation() {
         if (_agent.remainingDistance < 0.1) {
             isBusy = false;
@@ -62,28 +68,59 @@ public class CreatureController : MonoBehaviour
             MoveSomewhere();
         }
         if (num == 2) {
-            StartCoroutine(EatStuff());
+            StartCoroutine(Eat());
         }
     }
 
     void MoveSomewhere() {
         isBusy = true;
-        Vector3 randomDirection = Random.insideUnitSphere * eyeSight;
+        Vector3 randomDirection = Random.insideUnitSphere * moveRange;
         randomDirection += transform.position;
         NavMeshHit hit;
-        if (NavMesh.SamplePosition(randomDirection, out hit, eyeSight, 1)) {
+        if (NavMesh.SamplePosition(randomDirection, out hit, moveRange, 1)) {
             destination = hit.position;
         }
+        transform.LookAt(destination);
         _agent.SetDestination(destination);
-        Debug.Log("Stag is moving to " + destination);
         _animator.SetBool(isWalkingHash, true);
     }
 
-    IEnumerator EatStuff() {
+    IEnumerator Eat() {
         isBusy = true;
         _animator.SetBool(isEatingHash, true);
-        yield return new WaitForSeconds(5);
+        yield return new WaitForSeconds(_animator.GetCurrentAnimatorStateInfo(0).length+_animator.GetCurrentAnimatorStateInfo(0).normalizedTime);
         _animator.SetBool(isEatingHash, false);
         isBusy = false;
+    }
+
+    public IEnumerator Hate() {
+        isBusy = true;
+        _animator.SetTrigger("Hate");
+        yield return new WaitForSeconds(_animator.GetCurrentAnimatorStateInfo(0).length+_animator.GetCurrentAnimatorStateInfo(0).normalizedTime);
+        isBusy = false;
+    }
+
+    public void Act(Collider other) {
+        isBusy = true;
+        if (afraid) {
+            // run away
+            transform.LookAt(2 * transform.position - other.transform.position);
+        }
+
+        if (aggressive) {
+            _agent.SetDestination(other.transform.position);
+            if (_agent.remainingDistance <= _agent.stoppingDistance) { 
+                if (!IsInvoking("Attack")) {
+                    InvokeRepeating("Attack", _enemy.attackTime, _enemy.agility);   //TODO change agility to attackspeed and create attackspeed based on agility.
+                }
+            } else {
+                CancelInvoke("Attack");
+            }
+        }
+    }
+
+    void Attack() {
+        _animator.SetTrigger("Attack");
+        _enemy.Attack();
     }
 }

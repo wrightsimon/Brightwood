@@ -11,12 +11,12 @@ public class PlayerController : MonoBehaviour
     Actions _input;
     CharacterController _controller;
     Animator _animator;
+    public Menu _menu;
     public Transform camTrans;
 
     int isWalkingHash;
     int isRunningHash;
-    int swordDrawnHash;
-    int bowDrawnHash;
+    int weaponDrawnHash;
     int isAimingHash;
 
     public float speed = 6.0f;
@@ -33,9 +33,11 @@ public class PlayerController : MonoBehaviour
     bool isMovementPressed;
     bool isRunPressed;
     bool isJumpPressed;
+    bool isBowDrawn = false;
     bool isAimPressed = false;
     float turnSmoothVelocity;
     float gravity = -9.81f;
+    bool IsInteracting;
 
     private bool interactBroadcast;
 
@@ -49,8 +51,7 @@ public class PlayerController : MonoBehaviour
         // set the parameter hash references
         isWalkingHash = Animator.StringToHash("IsWalking");
         isRunningHash = Animator.StringToHash("IsRunning");
-        swordDrawnHash = Animator.StringToHash("SwordDrawn");
-        bowDrawnHash = Animator.StringToHash("BowDrawn");
+        weaponDrawnHash = Animator.StringToHash("WeaponDrawn");
         isAimingHash = Animator.StringToHash("IsAiming");
 
         // set the player input callbacks
@@ -61,21 +62,21 @@ public class PlayerController : MonoBehaviour
         _input.Player.Run.performed += OnRunInput;
         _input.Player.Run.canceled += OnRunInput;
         _input.Player.Jump.started += OnJumpInput;
-        _input.Player.Jump.canceled += OnJumpInput;
         _input.Player.Jump.performed += OnJumpInput;
+        _input.Player.Jump.canceled += OnJumpInput;
         _input.Player.Aim.started += OnAimInput;
         _input.Player.Aim.canceled += OnAimInput;
         _input.Player.Aim.performed += OnAimInput;
+        _input.Player.Attack.performed += Attack;
         _input.Player.DrawSword.performed += DrawSword;
         _input.Player.DrawBow.performed += DrawBow;
         _input.Player.Sheathe.performed += Sheathe;
-
-        Debug.Log("I have reached the end of Awake");
+        _input.Player.Interact.performed += Interact;
+        _input.Player.OpenMenu.performed += OpenMenu;
     }
 
     void OnEnable()
     {
-        Debug.Log("I have reached the beginning of OnEnable()");
         _input.Player.Enable();
     }
 
@@ -91,6 +92,9 @@ public class PlayerController : MonoBehaviour
 
         if (isMovementPressed) {
             Move(currentMovement);
+        }
+        if (isJumpPressed) {
+            Jump();
         }
     }
 
@@ -112,11 +116,7 @@ public class PlayerController : MonoBehaviour
     void OnJumpInput(InputAction.CallbackContext ctx)
     {
         Debug.Log("I'm trying to jump!");
-        if (_controller.isGrounded)
-        {
-            Debug.Log("I'm on the ground!");
-            isJumpPressed = ctx.ReadValueAsButton();
-        }
+        isJumpPressed = ctx.ReadValueAsButton();
     }
 
     void OnAimInput(InputAction.CallbackContext ctx)
@@ -130,7 +130,14 @@ public class PlayerController : MonoBehaviour
         bool isWalking = _animator.GetBool(isWalkingHash);
         bool isRunning = _animator.GetBool(isRunningHash);
         bool isAiming = _animator.GetBool(isAimingHash);
-        bool isBowDrawn = _animator.GetBool(bowDrawnHash);
+
+        if (_animator.GetLayerWeight(1) == 1) 
+        {
+            isBowDrawn = _animator.GetBool(weaponDrawnHash);
+        } else if (_animator.GetLayerWeight(1) < 1) 
+        {
+            isBowDrawn = false;
+        }
 
         // start walking if movement pressed is true and not already walking
         if (isMovementPressed && !isWalking)
@@ -156,7 +163,7 @@ public class PlayerController : MonoBehaviour
         }
 
         //Jump if jump is pressed
-        if (isJumpPressed)
+        if (isJumpPressed && _controller.isGrounded)
         {
             _animator.SetTrigger("Jump");
             _animator.ResetTrigger("Jump");
@@ -178,11 +185,11 @@ public class PlayerController : MonoBehaviour
     void HandleGravity() {
         velocity.y += gravity * Time.deltaTime;
         
-        if (!_controller.isGrounded) {
-            velocity.y = 0;
+        if (_controller.isGrounded) {
+            velocity.y = -0.5f;
         }
 
-        _controller.Move(velocity * Time.deltaTime);
+        _controller.Move(new Vector3(0f, velocity.y * Time.deltaTime, 0f));
     }
 
     void Move(Vector3 direction)
@@ -203,15 +210,14 @@ public class PlayerController : MonoBehaviour
         {
             _controller.Move(move.normalized * speed * Time.deltaTime);
         }
-            
-        if (isJumpPressed)
-        {
-            velocity.y = Mathf.Sqrt(jumpHeight * -3.0f * gravity);
-        }
 
-        //velocity.y += gravity * Time.deltaTime;
         _controller.Move(velocity * Time.deltaTime);
         
+    }
+
+    void Jump() {
+        velocity.y = Mathf.Sqrt(jumpHeight * -3.0f * gravity);
+        _controller.Move(new Vector3(0f, velocity.y * Time.deltaTime, 0f));
     }
 
     void Look(Vector2 direction)
@@ -219,9 +225,9 @@ public class PlayerController : MonoBehaviour
 
     }
 
-    void Attack()
+    void Attack(InputAction.CallbackContext context)
     {
-
+        GetComponent<CombatController>().Attack();
     }
 
     void Aim()
@@ -231,29 +237,61 @@ public class PlayerController : MonoBehaviour
 
     void DrawSword(InputAction.CallbackContext ctx)
     {
-        if (!_animator.GetBool(bowDrawnHash))
-        {
-            _animator.SetBool(swordDrawnHash, true);
+        if (_animator.GetLayerWeight(2) != 1) {
+            Sheathe(ctx);
+            _animator.SetLayerWeight(2, 1.0f);
+            _animator.SetLayerWeight(0, 0f);
+            DrawWeapon();
         }
     }
 
     void DrawBow(InputAction.CallbackContext ctx)
     {
-        if (!_animator.GetBool(swordDrawnHash))
-        {
-            _animator.SetBool(bowDrawnHash, true);
+        if (_animator.GetLayerWeight(1) != 1) {
+            Sheathe(ctx);
+            _animator.SetLayerWeight(1, 1.0f);
+            _animator.SetLayerWeight(0, 0f);
+            DrawWeapon();
+        }
+    }
+
+    void DrawWeapon() {
+        if (!_animator.GetBool(weaponDrawnHash)) {
+            _animator.SetTrigger("DrawWeapon");
+            _animator.SetBool(weaponDrawnHash, true);
         }
     }
 
     void Sheathe(InputAction.CallbackContext ctx)
     {
-        if (_animator.GetBool(bowDrawnHash))
+        if (_animator.GetBool(weaponDrawnHash))
         {
-            _animator.SetBool(bowDrawnHash, false);
+            _animator.SetTrigger("SheatheWeapon");
+            _animator.SetBool(weaponDrawnHash, false);
         }
-        else if (_animator.GetBool(swordDrawnHash))
-        {
-            _animator.SetBool(swordDrawnHash, false);
-        }
+        _animator.SetLayerWeight(1, 0f);
+        _animator.SetLayerWeight(2, 0f);
+    }
+
+    void Interact(InputAction.CallbackContext context) {
+        IsInteracting = true;
+    }
+
+    public bool getInteractBroadcast() {
+        return this.IsInteracting;
+    }
+    
+    public void setInteract(bool newValue) {
+        IsInteracting = newValue;
+    }
+
+    void OpenMenu(InputAction.CallbackContext context) {
+        _menu.gameObject.SetActive(true);
+        SwitchToUI();
+    }
+
+    public void SwitchToUI() {
+        _input.Player.Disable();
+        _input.UI.Enable();
     }
 }
