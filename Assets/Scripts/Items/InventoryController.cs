@@ -15,7 +15,7 @@ public class InventoryController : MonoBehaviour
     void Start()
     {
         List<BaseStatistic> swordStats = new List<BaseStatistic>();
-        swordStats.Add(new BaseStatistic(6, "Power", "Your power level."));
+        swordStats.Add(new BaseStatistic(BaseStatistic.BaseStatisticType.power, 6, "Power", "Your power level."));
         sword = new Item(swordStats, "sword");
     }
 

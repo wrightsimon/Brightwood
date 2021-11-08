@@ -5,13 +5,12 @@ using UnityEngine;
 public class PlayerWeaponController : MonoBehaviour
 {
     public GameObject playerHand;
-
     GameObject equippedWeaponObject;
     IWeapon equippedWeaponInterface;
     CharacterStats characterStats;
 
     void Start() {
-        characterStats = GetComponent<CharacterStats>();
+        characterStats = GetComponent<Player>().characterStats;
     }
 
     public void EquipWeapon(Item itemToEquip) {

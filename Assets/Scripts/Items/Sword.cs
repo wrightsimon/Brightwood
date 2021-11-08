@@ -6,9 +6,11 @@ public class Sword : MonoBehaviour, IWeapon
 {
     public List<BaseStatistic> stats { get; set; }
     BoxCollider hitBox;
+    CharacterStats characterStats;
 
     void Awake() {
         hitBox = GetComponent<BoxCollider>();
+        characterStats = GetComponent<CharacterStats>();
     }
 
     public void Attack() {
@@ -24,7 +26,7 @@ public class Sword : MonoBehaviour, IWeapon
 
     void OnTriggerEnter(Collider other) {
         if (other.tag == "Enemy") {
-            other.GetComponent<IEnemy>().TakeDamage(stats[0].GetFinalStatValue());
+            other.GetComponent<IEnemy>().TakeDamage(characterStats.GetStatistic(BaseStatistic.BaseStatisticType.power).GetFinalStatValue());
         }
     }
     

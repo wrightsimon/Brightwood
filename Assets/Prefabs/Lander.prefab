@@ -1444,7 +1444,6 @@ GameObject:
   - component: {fileID: 6808583937504725411}
   - component: {fileID: 4657742991434295660}
   - component: {fileID: 5971975862266131624}
-  - component: {fileID: 2373292352260817669}
   m_Layer: 8
   m_Name: Lander
   m_TagString: Player
@@ -1591,18 +1590,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerHand: {fileID: 217340220}
---- !u!114 &2373292352260817669
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5962091721755857953}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e9788094cbb0cfa43a3db61806862ee4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &6079730147610345095
 GameObject:
   m_ObjectHideFlags: 0

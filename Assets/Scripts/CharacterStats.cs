@@ -2,23 +2,31 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CharacterStats : MonoBehaviour
+public class CharacterStats
 {
     public List<BaseStatistic> statistics = new List<BaseStatistic>();
 
-    void Start() {
-        statistics.Add(new BaseStatistic(4, "Power", "Your power level."));
+    public CharacterStats(int power, int toughness, int agility) {
+        statistics = new List<BaseStatistic>() { 
+            new BaseStatistic(BaseStatistic.BaseStatisticType.power, power, "Power", "This character's power"),
+            new BaseStatistic(BaseStatistic.BaseStatisticType.toughness, toughness, "Toughness", "This character's toughness"),
+            new BaseStatistic(BaseStatistic.BaseStatisticType.agility, agility, "Agility", "This character's agility.")
+        };
+    }
+
+    public BaseStatistic GetStatistic(BaseStatistic.BaseStatisticType stat) {
+        return this.statistics.Find(x => x.statisticType == stat);
     }
 
     public void AddStatisticBonus(List<BaseStatistic> statBonuses) {
         foreach(BaseStatistic statBonus in statBonuses) {
-            statistics.Find(x => x.statName == statBonus.statName).AddStatBonus(new StatisticBonus(statBonus.baseValue));
+            GetStatistic(statBonus.statisticType).AddStatBonus(new StatisticBonus(statBonus.baseValue));
         }
     }
 
-    public void RemoveStatisticBonus(List<BaseStatistic> statBonuses) {
+    public void RemoveStatisticBonus(List<BaseStatistic> statBonuses) { 
         foreach(BaseStatistic statBonus in statBonuses) {
-            statistics.Find(x => x.statName == statBonus.statName).RemoveStatBonus(new StatisticBonus(statBonus.baseValue));
+            GetStatistic(statBonus.statisticType).RemoveStatBonus(new StatisticBonus(statBonus.baseValue));
         }
     }
 }

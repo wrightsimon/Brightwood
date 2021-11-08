@@ -19,13 +19,13 @@ public class KillGoal : Goal
     public override void Init()
     {
         base.Init();
-        // CombatEvents.OnEnemyDeath += EnemyDied; TODO make CombatEvents
+        CombatEvents.OnEnemyDeath += EnemyDied; 
     }
 
-    void EnemyDied(GameObject enemy) {
-        /*if (enemy.enemyID == this.enemyID) {  TODO make Enemy script
+    void EnemyDied(IEnemy enemy) {
+        if (enemy.ID == this.enemyID) {  
             this.currentAmount++;
             Evaluate();
-        }*/
+        }
     }
 }

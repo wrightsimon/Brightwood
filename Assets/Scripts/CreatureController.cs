@@ -12,13 +12,14 @@ public class CreatureController : MonoBehaviour
     // declare reference variables
     NavMeshAgent _agent;
     Animator _animator;
+    Enemy _enemy;
 
     int isWalkingHash;
     int isRunningHash;
     int isEatingHash;
 
-    public bool prey;
-    public bool predator;
+    public bool afraid;
+    public bool aggressive;
     public float moveRange = 10.0f;
 
     // variables to store player input values
@@ -35,6 +36,7 @@ public class CreatureController : MonoBehaviour
         // initially set reference variables
         _agent = GetComponent<NavMeshAgent>();
         _animator = GetComponent<Animator>();
+        _enemy = GetComponent<Enemy>();
 
         // set the parameter hash references
         isWalkingHash = Animator.StringToHash("isWalking");
@@ -100,13 +102,25 @@ public class CreatureController : MonoBehaviour
 
     public void Act(Collider other) {
         isBusy = true;
-        if (prey) {
+        if (afraid) {
             // run away
             transform.LookAt(2 * transform.position - other.transform.position);
         }
 
-        if (predator) {
-            // attack
+        if (aggressive) {
+            _agent.SetDestination(other.transform.position);
+            if (_agent.remainingDistance <= _agent.stoppingDistance) { 
+                if (!IsInvoking("Attack")) {
+                    InvokeRepeating("Attack", _enemy.attackTime, _enemy.agility);   //TODO change agility to attackspeed and create attackspeed based on agility.
+                }
+            } else {
+                CancelInvoke("Attack");
+            }
         }
+    }
+
+    void Attack() {
+        _animator.SetTrigger("Attack");
+        _enemy.Attack();
     }
 }

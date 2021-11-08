@@ -42,4 +42,7 @@ public class Health : MonoBehaviour
         this.enabled = false;
     }
 
+    public int GetCurrentHealth() {
+        return currentHealth;
+    }
 }

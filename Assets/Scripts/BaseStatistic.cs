@@ -4,14 +4,19 @@ using UnityEngine;
 
 public class BaseStatistic
 {
+    public enum BaseStatisticType{ power, toughness, agility }
+
+    public BaseStatisticType statisticType;
     public int baseValue;
     int finalValue;
     public string statName;
     public string statDescription;
     List<StatisticBonus> statBonuses;
 
-    public BaseStatistic(int baseValue, string statName, string statDescription) {
+
+    public BaseStatistic(BaseStatisticType statisticType, int baseValue, string statName, string statDescription) {
         this.statBonuses = new List<StatisticBonus>();
+        this.statisticType = statisticType;
         this.baseValue = baseValue;
         this.statName = statName;
         this.statDescription = statDescription;
