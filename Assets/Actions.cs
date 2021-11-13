@@ -782,7 +782,7 @@ public class @Actions : IInputActionCollection, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""e87acc07-f0d5-43ed-8042-2929a5a1a760"",
-                    ""path"": ""<Gamepad>/start"",
+                    ""path"": ""<Gamepad>/select"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""Gamepad"",
