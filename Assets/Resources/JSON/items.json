@@ -1,0 +1,60 @@
+[
+    {
+      "objectSlug": "sword",
+      "itemName": "Sword",
+      "description": "A long, sharp blade.",
+      "itemType": "Weapon",
+      "actionName": "Equip",
+      "itemModifier": 0,
+      "stats": [
+        {
+          "statType": "Power",
+          "baseValue": 25,
+          "statName": "Power"
+        },
+        {
+          "statType": "Toughness",
+          "baseValue": 4,
+          "statName": "Toughness"
+        },
+        {
+          "statType": "Agility",
+          "baseValue": 4,
+          "statName": "Agility"
+        }
+      ]
+    },
+    {
+      "objectSlug": "bow",
+      "itemName": "Bow",
+      "description": "A nice recurve bow.",
+      "itemType":  "Weapon",
+      "actionName": "Equip",
+      "itemModifier": 0,
+      "Stats": [
+        {
+          "statType":  "Power",
+          "baseValue": 25,
+          "statName": "Power"
+        },
+        {
+          "statType": "Toughness",
+          "baseValue": 2,
+          "statName": "Toughness"
+        },
+        {
+          "statType":  "Agility",
+          "baseValue": 1,
+          "statName": "Agility"
+        }
+      ]
+    },
+    {
+      "objectSlug": "potion_log",
+      "itemName": "Log Potion",
+      "description": "A potion that logs something to the console.",
+      "itemType": "Consumable",
+      "actionName": "Drink",
+      "itemModifier": 0
+    }
+  ]

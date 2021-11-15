@@ -25,7 +25,11 @@ public class Enemy : MonoBehaviour, IEnemy
     }
  
     public void Attack() {
+<<<<<<< HEAD
 
+=======
+        Debug.Log("I don't have an attack function yet!");
+>>>>>>> new
     }   
 
     public void TakeDamage(int dmg) {

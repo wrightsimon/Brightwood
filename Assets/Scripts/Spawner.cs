@@ -39,6 +39,10 @@ public class Spawner : MonoBehaviour
     void Spawn() 
     {
         IEnemy instance = Instantiate(spawnee, transform.position, Quaternion.identity).GetComponent<IEnemy>();
+<<<<<<< HEAD
+=======
+        instance.spawner = this;
+>>>>>>> new
 
         spawnReady = false;
     }

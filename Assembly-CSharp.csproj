@@ -45,17 +45,35 @@
      <Compile Include="Assets\Scripts\Questing\Quest.cs" />
      <Compile Include="Assets\Actions.cs" />
      <Compile Include="Assets\Scripts\Items\Bow.cs" />
+<<<<<<< HEAD
      <Compile Include="Assets\Scripts\Items\ItemInteractable.cs" />
+=======
+     <Compile Include="Assets\Scripts\Items\PlayerConsumableController.cs" />
+     <Compile Include="Assets\Scripts\Items\ItemInteractable.cs" />
+     <Compile Include="Assets\Scripts\Items\Consumable.cs" />
+>>>>>>> new
      <Compile Include="Assets\Scripts\Items\Sword.cs" />
      <Compile Include="Assets\Scripts\Enemy.cs" />
      <Compile Include="Assets\Scripts\BrackeysQuest.cs" />
      <Compile Include="Assets\Scripts\UI\HealthBar.cs" />
      <Compile Include="Assets\LowPolyWater_Pack\Scripts\LowPolyWater.cs" />
      <Compile Include="Assets\Scripts\Combat\CombatController.cs" />
+<<<<<<< HEAD
      <Compile Include="Assets\Scripts\IEnemy.cs" />
      <Compile Include="Assets\Scripts\Items\IWeapon.cs" />
      <Compile Include="Assets\Scripts\StatisticBonus.cs" />
      <Compile Include="Assets\Scripts\PlayerController.cs" />
+=======
+     <Compile Include="Assets\Scripts\UI\UIEventHandler.cs" />
+     <Compile Include="Assets\Scripts\IEnemy.cs" />
+     <Compile Include="Assets\Scripts\Items\IWeapon.cs" />
+     <Compile Include="Assets\Scripts\StatisticBonus.cs" />
+     <Compile Include="Assets\Scripts\UI\AttributesPanel.cs" />
+     <Compile Include="Assets\Scripts\InputController.cs" />
+     <Compile Include="Assets\Scripts\Items\ItemDatabase.cs" />
+     <Compile Include="Assets\Scripts\UI\InventoryUIDetails.cs" />
+     <Compile Include="Assets\Scripts\UI\InventoryUI.cs" />
+>>>>>>> new
      <Compile Include="Assets\Scripts\CreatureController.cs" />
      <Compile Include="Assets\Scripts\ActCollider.cs" />
      <Compile Include="Assets\Scripts\BrackeysQuestGiver.cs" />
@@ -67,12 +85,21 @@
      <Compile Include="Assets\Scripts\Questing\QuestGiver.cs" />
      <Compile Include="Assets\Scripts\CombatEvents.cs" />
      <Compile Include="Assets\Scripts\UI\Billboard.cs" />
+<<<<<<< HEAD
+=======
+     <Compile Include="Assets\Scripts\UI\InventoryUIItem.cs" />
+     <Compile Include="Assets\Scripts\Items\IConsumable.cs" />
+>>>>>>> new
      <Compile Include="Assets\Scripts\Interactable.cs" />
      <Compile Include="Assets\Scripts\Dialogue\Dialogue.cs" />
      <Compile Include="Assets\Scripts\BaseStatistic.cs" />
      <Compile Include="Assets\Scripts\DoorController.cs" />
      <Compile Include="Assets\Scripts\Health.cs" />
      <Compile Include="Assets\Scripts\Player.cs" />
+<<<<<<< HEAD
+=======
+     <Compile Include="Assets\Scripts\UI\Menu.cs" />
+>>>>>>> new
      <Compile Include="Assets\Scripts\Items\InventoryController.cs" />
      <Compile Include="Assets\Scripts\HateCollider.cs" />
      <Compile Include="Assets\Scripts\Dialogue\DialogueManager.cs" />
@@ -85,6 +112,10 @@
      <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
      <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Overlay.shader" />
      <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap.shader" />
+<<<<<<< HEAD
+=======
+     <None Include="Assets\Shaders\LeafShader.shader" />
+>>>>>>> new
      <None Include="Assets\TextMesh Pro\Shaders\TMPro_Mobile.cginc" />
      <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD.shader" />
      <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface-Mobile.shader" />
@@ -341,6 +372,9 @@
     </Reference>
     <Reference Include="Unity.Analytics.Tracker">
         <HintPath>C:\Users\wrigh\Documents\Unity\Unity3D\CIS-440-Project\Library\PackageCache\com.unity.analytics@3.6.11\Unity.Analytics.Tracker.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+        <HintPath>C:\Users\wrigh\Documents\Unity\Unity3D\CIS-440-Project\Assets\UnityPackages\JsonNet-Lite\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="netstandard">
         <HintPath>C:\Program Files\Unity\Hub\Editor\2020.3.19f1\Editor\Data\NetStandard\ref\2.0.0\netstandard.dll</HintPath>

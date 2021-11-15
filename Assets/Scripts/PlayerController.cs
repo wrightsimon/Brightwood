@@ -11,6 +11,7 @@ public class PlayerController : MonoBehaviour
     Actions _input;
     CharacterController _controller;
     Animator _animator;
+    public Menu _menu;
     public Transform camTrans;
 
     int isWalkingHash;
@@ -71,6 +72,10 @@ public class PlayerController : MonoBehaviour
         _input.Player.DrawBow.performed += DrawBow;
         _input.Player.Sheathe.performed += Sheathe;
         _input.Player.Interact.performed += Interact;
+<<<<<<< HEAD
+=======
+        _input.Player.OpenMenu.performed += OpenMenu;
+>>>>>>> new
     }
 
     void OnEnable()
@@ -281,5 +286,18 @@ public class PlayerController : MonoBehaviour
     
     public void setInteract(bool newValue) {
         IsInteracting = newValue;
+<<<<<<< HEAD
+=======
+    }
+
+    void OpenMenu(InputAction.CallbackContext context) {
+        _menu.gameObject.SetActive(true);
+        SwitchToUI();
+    }
+
+    public void SwitchToUI() {
+        _input.Player.Disable();
+        _input.UI.Enable();
+>>>>>>> new
     }
 }

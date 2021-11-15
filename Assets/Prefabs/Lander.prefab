@@ -10,7 +10,11 @@ GameObject:
   m_Component:
   - component: {fileID: 217340221}
   m_Layer: 8
+<<<<<<< HEAD
   m_Name: Weapon Holder
+=======
+  m_Name: Sword Hand
+>>>>>>> new
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -121,6 +125,10 @@ Transform:
   m_Children:
   - {fileID: 3298722204203188312}
   - {fileID: 6279447824243088267}
+<<<<<<< HEAD
+=======
+  - {fileID: 1315402839821732820}
+>>>>>>> new
   m_Father: {fileID: 4474740574484150909}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -216,6 +224,39 @@ Transform:
   m_Father: {fileID: 7238286930580723947}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+<<<<<<< HEAD
+=======
+--- !u!1 &602690945338030691
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1315402839821732820}
+  m_Layer: 8
+  m_Name: Bow Hand
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1315402839821732820
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 602690945338030691}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3230423234528578904}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+>>>>>>> new
 --- !u!1 &816155446822983766
 GameObject:
   m_ObjectHideFlags: 0
@@ -1444,6 +1485,10 @@ GameObject:
   - component: {fileID: 6808583937504725411}
   - component: {fileID: 4657742991434295660}
   - component: {fileID: 5971975862266131624}
+<<<<<<< HEAD
+=======
+  - component: {fileID: -2793781337082553268}
+>>>>>>> new
   m_Layer: 8
   m_Name: Lander
   m_TagString: Player
@@ -1560,6 +1605,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9c35c229d26c0e4d833a4bc500aa708, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+<<<<<<< HEAD
+=======
+  _menu: {fileID: 0}
+>>>>>>> new
   camTrans: {fileID: 0}
   speed: 5
   rotateSpeed: 0.1
@@ -1577,6 +1626,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c8c0425fe30717b45ab9587faa748af2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+<<<<<<< HEAD
+=======
+  inventoryDetailsPanel: {fileID: 0}
+>>>>>>> new
 --- !u!114 &5971975862266131624
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1590,6 +1643,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerHand: {fileID: 217340220}
+<<<<<<< HEAD
+=======
+--- !u!114 &-2793781337082553268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5962091721755857953}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ddc339c2bfd3ae449935ff44ad32f07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+>>>>>>> new
 --- !u!1 &6079730147610345095
 GameObject:
   m_ObjectHideFlags: 0
