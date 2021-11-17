@@ -22,8 +22,6 @@ public class BaseStatistic
         this.statDescription = statDescription;
     }
 
-<<<<<<< HEAD
-=======
     [Newtonsoft.Json.JsonConstructor]
     public BaseStatistic(int baseValue, string statName) {
         this.statBonuses = new List<StatisticBonus>();
@@ -31,7 +29,6 @@ public class BaseStatistic
         this.statName = statName;
     }
 
->>>>>>> new
     public void AddStatBonus(StatisticBonus statBonus) {
         this.statBonuses.Add(statBonus);
     }

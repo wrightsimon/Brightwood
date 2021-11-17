@@ -61,5 +61,6 @@ public class DialogueManager : MonoBehaviour
 
     void EndDialogue() {
         _animator.SetBool("IsOpen", false);
+        FindObjectOfType<InputController>().SwitchOffUI();
     }
 }

@@ -5,13 +5,8 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     public CharacterStats characterStats;
-<<<<<<< HEAD
-    public Health health;
-    public PlayerLevel playerLevel;
-=======
     Health health;
     PlayerLevel playerLevel;
->>>>>>> new
 
     void Awake() {
         health = GetComponent<Health>();

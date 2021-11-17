@@ -11,11 +11,7 @@ public class HealthBar : MonoBehaviour
     void Awake() {
         _slider = GetComponent<Slider>();
     }
-<<<<<<< HEAD
-
-=======
     
->>>>>>> new
     public void SetMaxHealth(int health) {
         _slider.maxValue = health;
         _slider.value = health;

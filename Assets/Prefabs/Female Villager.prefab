@@ -1407,7 +1407,7 @@ Animator:
   m_GameObject: {fileID: 5562470046614724064}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 10d7f8fa6e684204b92e33301a5b152a, type: 3}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 86bae60ba19ef6b4bac61481337e9df9, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
   m_ApplyRootMotion: 1
@@ -1428,8 +1428,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cef32448194818649a71d7d1247a3dff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  quests: {fileID: 0}
-  questType: 
+  IsWalkingNPC: 0
+  IsTalkingNPC: 0
+  questManager: {fileID: 0}
   questInProgressText: How goes the favor?
   questCompleteText: Thanks for the help! Here's a reward.
   questCompletedText: Thanks for your help earlier.

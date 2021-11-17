@@ -7,18 +7,19 @@ public class InventoryUI : MonoBehaviour
     public RectTransform inventoryPanel;
     public RectTransform inventoryContent;
     InventoryUIItem itemContainer;
+    List<InventoryUIItem> itemUIList = new List<InventoryUIItem>();
     Item currentSelectedItem;
 
     // Start is called before the first frame update
     void Start()
     {
-        itemContainer = Resources.Load<InventoryUIItem>("UI/Item_Container");
         UIEventHandler.OnItemAddedToInventory += ItemAdded;
+        itemContainer = Resources.Load<InventoryUIItem>("UI/Item_Container");
     }
 
     public void ItemAdded(Item item) {
-        InventoryUIItem emptyItem = Instantiate(itemContainer);
+        InventoryUIItem emptyItem = Instantiate(itemContainer, inventoryContent);
         emptyItem.SetItem(item);
-        emptyItem.transform.SetParent(inventoryContent);
+        itemUIList.Add(emptyItem);
     }
 }

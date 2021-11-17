@@ -1,13 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-<<<<<<< HEAD
-
-public class Item 
-{
-    public List<BaseStatistic> statistics;
-    public string objectSlug;
-=======
 using Newtonsoft.Json;
 
 public class Item 
@@ -21,14 +14,11 @@ public class Item
     public string actionName;
     public string name;
     public bool itemModifier;
->>>>>>> new
 
     public Item(List<BaseStatistic> statistics, string objectSlug) {
         this.statistics = statistics;
         this.objectSlug = objectSlug;
     }
-<<<<<<< HEAD
-=======
 
     [Newtonsoft.Json.JsonConstructor]
     public Item(List<BaseStatistic> statistics, string objectSlug, string description, ItemTypes itemType, string actionName, string name, bool itemModifier) {
@@ -40,5 +30,4 @@ public class Item
         this.name = name;
         this.itemModifier = itemModifier;
     }
->>>>>>> new
 }

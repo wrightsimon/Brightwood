@@ -1,49 +1,28 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-<<<<<<< HEAD
-
-public class InventoryController : MonoBehaviour
-{
-    PlayerWeaponController _playerWeaponController;
-    public Item sword;
-
-    void Awake() {
-        _playerWeaponController = GetComponent<PlayerWeaponController>();
-    }
-
-    // Start is called before the first frame update
-    void Start()
-    {
-        List<BaseStatistic> swordStats = new List<BaseStatistic>();
-        swordStats.Add(new BaseStatistic(BaseStatistic.BaseStatisticType.power, 6, "Power", "Your power level."));
-        sword = new Item(swordStats, "sword");
-    }
-
-    void Update() {
-        if (Input.GetKeyDown(KeyCode.V)) {
-            _playerWeaponController.EquipWeapon(sword);
-        }
-=======
 using UnityEngine.UI;
 
 public class InventoryController : MonoBehaviour
 {
-    public static InventoryController Instance;
+    public static InventoryController instance;
     PlayerWeaponController _playerWeaponController;
     PlayerConsumableController _playerConsumableController;
     public InventoryUIDetails inventoryDetailsPanel;
     public List<Item> playerItems = new List<Item>();
 
     void Start() {
-        if (Instance != null && Instance != this) {
+        if (instance != null && instance != this) {
             Destroy(gameObject);
         } else {
-            Instance = this;
+            instance = this;
         }
 
         _playerWeaponController = GetComponent<PlayerWeaponController>();
         _playerConsumableController = GetComponent<PlayerConsumableController>();
+
+        GiveItem("sword");
+        GiveItem("bow");
     }
 
     public void GiveItem(string itemSlug) {
@@ -72,6 +51,5 @@ public class InventoryController : MonoBehaviour
 
     public void ConsumeItem(Item itemToConsume) {
         _playerConsumableController.ConsumeItem(itemToConsume);
->>>>>>> new
     }
 }

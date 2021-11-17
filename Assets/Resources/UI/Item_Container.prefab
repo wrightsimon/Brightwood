@@ -111,6 +111,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6167ee5b841cef1429ab9ad8cb26e208, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  itemImage: {fileID: 1903965922082705373}
 --- !u!114 &7830609644442163850
 MonoBehaviour:
   m_ObjectHideFlags: 0
