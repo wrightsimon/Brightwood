@@ -117,7 +117,6 @@ public class InputController : MonoBehaviour
 
     void OnJumpInput(InputAction.CallbackContext ctx)
     {
-        Debug.Log("I'm trying to jump!");
         isJumpPressed = ctx.ReadValueAsButton();
     }
 
@@ -229,7 +228,7 @@ public class InputController : MonoBehaviour
 
     void Attack(InputAction.CallbackContext context)
     {
-        Debug.Log("I've reached the attack function!");
+        _animator.SetTrigger("Attack");
     }
 
     void Aim()
@@ -276,7 +275,7 @@ public class InputController : MonoBehaviour
     }
 
     void Interact(InputAction.CallbackContext context) {
-        IsInteracting = true;
+        IsInteracting = context.ReadValueAsButton();
     }
 
     public bool getInteractBroadcast() {
@@ -298,13 +297,11 @@ public class InputController : MonoBehaviour
     }
 
     void CloseMenu(InputAction.CallbackContext context) {
-        Debug.Log("Attempting to Close the Menu");
         _menu.gameObject.SetActive(false);
         SwitchOffUI();
     }
 
     public void SwitchOffUI() {
-        Debug.Log("Attempting to Switch off UI Input");
         _input.UI.Disable();
         _input.Player.Enable();
     }

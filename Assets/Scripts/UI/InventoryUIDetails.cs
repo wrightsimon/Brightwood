@@ -39,10 +39,10 @@ public class InventoryUIDetails : MonoBehaviour
 
     public void OnItemInteract() {
         if (item.itemType == Item.ItemTypes.Consumable) {
-            InventoryController.Instance.ConsumeItem(item);
+            InventoryController.instance.ConsumeItem(item);
             Destroy(selectedItemButton.gameObject);
         } else if (item.itemType == Item.ItemTypes.Weapon) {
-            InventoryController.Instance.EquipItem(item);
+            InventoryController.instance.EquipItem(item);
             Destroy(selectedItemButton.gameObject);
         }
 

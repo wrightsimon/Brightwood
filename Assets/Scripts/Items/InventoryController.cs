@@ -5,21 +5,24 @@ using UnityEngine.UI;
 
 public class InventoryController : MonoBehaviour
 {
-    public static InventoryController Instance;
+    public static InventoryController instance;
     PlayerWeaponController _playerWeaponController;
     PlayerConsumableController _playerConsumableController;
     public InventoryUIDetails inventoryDetailsPanel;
     public List<Item> playerItems = new List<Item>();
 
     void Start() {
-        if (Instance != null && Instance != this) {
+        if (instance != null && instance != this) {
             Destroy(gameObject);
         } else {
-            Instance = this;
+            instance = this;
         }
 
         _playerWeaponController = GetComponent<PlayerWeaponController>();
         _playerConsumableController = GetComponent<PlayerConsumableController>();
+
+        GiveItem("sword");
+        GiveItem("bow");
     }
 
     public void GiveItem(string itemSlug) {

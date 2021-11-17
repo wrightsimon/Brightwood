@@ -9,6 +9,7 @@ public class Quest : MonoBehaviour
     public string questName;
     public string description;
     public int experienceReward;
+    public Item itemReward;
     public bool isCompleted;
 
     public void CheckGoals() {
@@ -16,6 +17,9 @@ public class Quest : MonoBehaviour
     }
 
     public void GiveReward() {
-        // give exp
+        if (itemReward != null) {
+            InventoryController.instance.GiveItem(itemReward);
+        }
+        // TODO give experience
     }
 }

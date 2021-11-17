@@ -1476,6 +1476,10 @@ GameObject:
   - component: {fileID: 4657742991434295660}
   - component: {fileID: 5971975862266131624}
   - component: {fileID: -2793781337082553268}
+<<<<<<< Updated upstream
+=======
+  - component: {fileID: 5411366975559862029}
+>>>>>>> Stashed changes
   m_Layer: 8
   m_Name: Lander
   m_TagString: Player
@@ -1530,7 +1534,7 @@ CharacterController:
   m_Enabled: 1
   serializedVersion: 2
   m_Height: 1.6
-  m_Radius: 0.2
+  m_Radius: 0.25
   m_SlopeLimit: 45
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
@@ -1636,6 +1640,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ddc339c2bfd3ae449935ff44ad32f07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+<<<<<<< Updated upstream
+=======
+--- !u!114 &5411366975559862029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5962091721755857953}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a040a265888b6f7489fc88fe6d70c47a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+>>>>>>> Stashed changes
 --- !u!1 &6079730147610345095
 GameObject:
   m_ObjectHideFlags: 0

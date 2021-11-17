@@ -19,6 +19,6 @@ public class InventoryUIItem : MonoBehaviour
     }
 
     public void OnSelectItemButton() {
-        InventoryController.Instance.SetItemDetails(item, GetComponent<Button>());
+        InventoryController.instance.SetItemDetails(item, GetComponent<Button>());
     }
 }

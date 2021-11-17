@@ -42,6 +42,7 @@ public class CreatureController : MonoBehaviour
         isWalkingHash = Animator.StringToHash("isWalking");
         isRunningHash = Animator.StringToHash("isRunning");
         isEatingHash = Animator.StringToHash("isEating");
+
     }
 
     // Update is called once per frame
@@ -109,9 +110,11 @@ public class CreatureController : MonoBehaviour
 
         if (aggressive) {
             _agent.SetDestination(other.transform.position);
+            _animator.SetBool(isWalkingHash, true);
             if (_agent.remainingDistance <= _agent.stoppingDistance) { 
+                _animator.SetBool(isWalkingHash, false);
                 if (!IsInvoking("Attack")) {
-                    InvokeRepeating("Attack", _enemy.attackTime, _enemy.agility);   //TODO change agility to attackspeed and create attackspeed based on agility.
+                    InvokeRepeating("Attack", _enemy.attackRate, _enemy.attackRate);
                 }
             } else {
                 CancelInvoke("Attack");

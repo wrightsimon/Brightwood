@@ -9,9 +9,7 @@ public class QuestGiver : NPC
     bool helped;
 
     [SerializeField]
-    private GameObject questManager;
-    [SerializeField]
-    private string questType;
+    private GameObject questManager;    // FOR DEBUG PURPOSES
 
     public string questInProgressText = "How goes the favor?";
     public string questCompleteText = "Thanks for the help! Here's a reward.";
@@ -22,6 +20,17 @@ public class QuestGiver : NPC
 
     void Awake() {
         dialogue = GetComponent<DialogueTrigger>();
+    }
+
+    void Start() {
+        questManager = GameObject.Find("QuestManager");
+        quest = GetComponent<Quest>();
+    }
+
+    void FindQuest() {
+        if (GetComponent<KillQuest>() != null) {
+            quest = GetComponent<KillQuest>();
+        }
     }
 
     public override void Interact() { 
@@ -42,8 +51,6 @@ public class QuestGiver : NPC
 
     void AssignQuest() {
         assignedQuest = true;
-        questManager = GameObject.Find("Quest Manager");    //TODO fix this.
-        quest = (Quest)questManager.AddComponent(System.Type.GetType(questType));
     }
 
     void CheckQuest() {

@@ -1170,6 +1170,7 @@ GameObject:
   - component: {fileID: 7901301115368782693}
   - component: {fileID: 5715867486601222805}
   - component: {fileID: 1446916227938510510}
+  - component: {fileID: 971818841753799107}
   m_Layer: 0
   m_Name: Stag
   m_TagString: Untagged
@@ -1228,7 +1229,7 @@ NavMeshAgent:
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
-  m_StoppingDistance: 0
+  m_StoppingDistance: 1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
@@ -1248,8 +1249,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 465159fc3f4729243b75f87cc49b5cc7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  prey: 1
-  predator: 0
+  afraid: 1
+  aggressive: 0
   moveRange: 10
 --- !u!65 &5715867486601222805
 BoxCollider:
@@ -1278,6 +1279,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   healthBar: {fileID: 0}
   maxHealth: 100
+--- !u!114 &971818841753799107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6212455554398058349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cda038f07ed0f784b9587cf2330fc79c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  power: 11
+  toughness: 11
+  agility: 16
+  attackRate: 0
 --- !u!1 &6212477499139768881
 GameObject:
   m_ObjectHideFlags: 0

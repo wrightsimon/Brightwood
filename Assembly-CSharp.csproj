@@ -38,7 +38,6 @@
   <ItemGroup>
      <Compile Include="Assets\Scripts\CreatureGenerator.cs" />
      <Compile Include="Assets\Scripts\Spawner.cs" />
-     <Compile Include="Assets\Scripts\Questing\PlayerQuestTracker.cs" />
      <Compile Include="Assets\Scripts\Items\Item.cs" />
      <Compile Include="Assets\Scripts\Questing\Goal.cs" />
      <Compile Include="Assets\Scripts\Combat\PlayerWeaponController.cs" />
@@ -50,10 +49,12 @@
      <Compile Include="Assets\Scripts\Items\Consumable.cs" />
      <Compile Include="Assets\Scripts\Items\Sword.cs" />
      <Compile Include="Assets\Scripts\Enemy.cs" />
-     <Compile Include="Assets\Scripts\BrackeysQuest.cs" />
      <Compile Include="Assets\Scripts\UI\HealthBar.cs" />
      <Compile Include="Assets\LowPolyWater_Pack\Scripts\LowPolyWater.cs" />
+<<<<<<< Updated upstream
      <Compile Include="Assets\Scripts\Combat\CombatController.cs" />
+=======
+>>>>>>> Stashed changes
      <Compile Include="Assets\Scripts\UI\UIEventHandler.cs" />
      <Compile Include="Assets\Scripts\IEnemy.cs" />
      <Compile Include="Assets\Scripts\Items\IWeapon.cs" />
@@ -65,7 +66,6 @@
      <Compile Include="Assets\Scripts\UI\InventoryUI.cs" />
      <Compile Include="Assets\Scripts\CreatureController.cs" />
      <Compile Include="Assets\Scripts\ActCollider.cs" />
-     <Compile Include="Assets\Scripts\BrackeysQuestGiver.cs" />
      <Compile Include="Assets\Scripts\Items\Arrow.cs" />
      <Compile Include="Assets\Scripts\Questing\KillGoal.cs" />
      <Compile Include="Assets\Scripts\Questing\QuestGoal.cs" />
@@ -91,6 +91,8 @@
      <Compile Include="Assets\Scripts\Questing\Quests\KillQuest.cs" />
      <Compile Include="Assets\Scripts\Items\IProjectileWeapon.cs" />
      <Compile Include="Assets\Scripts\TerrainGenerator.cs" />
+     <Compile Include="Assets\Scripts\Items\PickupItem.cs" />
+     <Compile Include="Assets\Scripts\DropTable.cs" />
      <None Include="Assets\Samples\Terrain Tools\0.1.0-preview\Terrain Assets\ThirdPartyNotices.txt" />
      <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
      <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Overlay.shader" />

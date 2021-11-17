@@ -18,8 +18,9 @@ public class UIEventHandler : MonoBehaviour
     public static event PlayerLevelEventHandler OnPlayerLevelChanged;
 
     public static void ItemAddedToInventory(Item item) {
-        if (OnItemAddedToInventory != null)
+        
             OnItemAddedToInventory(item);
+        
     }
 
     public static void ItemAddedToInventory(List<Item> items) {
