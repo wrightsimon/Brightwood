@@ -4,9 +4,9 @@ using UnityEngine;
 
 public class PlayerLevel : MonoBehaviour
 {
-    int level;
-    int currentExperience;
-    int requiredExperience {get {return level * 25;}}
+    public int level;
+    public int currentExperience;
+    public int requiredExperience {get {return level * (level * 25);}}
 
     // Start is called before the first frame update
     void Start()
@@ -26,6 +26,6 @@ public class PlayerLevel : MonoBehaviour
             level++;
         }
 
-        // UIEventHandler.PlayerLevelChanged(); TODO implement UIEventHandler
+        UIEventHandler.PlayerLevelChanged();
     }
 }

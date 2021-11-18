@@ -24,11 +24,11 @@ public class UIEventHandler : MonoBehaviour
     }
 
     public static void ItemAddedToInventory(List<Item> items) {
-        if (OnItemAddedToInventory != null) {
-            foreach(Item item in items) {
-                OnItemAddedToInventory(item);
-            }
+
+        foreach(Item item in items) {
+            OnItemAddedToInventory(item);
         }
+
     }
 
     public static void ItemEquipped(Item item) {

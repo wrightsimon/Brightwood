@@ -45,6 +45,8 @@
      <Compile Include="Assets\Actions.cs" />
      <Compile Include="Assets\Scripts\Items\Bow.cs" />
      <Compile Include="Assets\Scripts\Items\PlayerConsumableController.cs" />
+     <Compile Include="Assets\Scripts\DropTable.cs" />
+     <Compile Include="Assets\Scripts\Items\PickupItem.cs" />
      <Compile Include="Assets\Scripts\Items\ItemInteractable.cs" />
      <Compile Include="Assets\Scripts\Items\Consumable.cs" />
      <Compile Include="Assets\Scripts\Items\Sword.cs" />
@@ -55,7 +57,6 @@
      <Compile Include="Assets\Scripts\IEnemy.cs" />
      <Compile Include="Assets\Scripts\Items\IWeapon.cs" />
      <Compile Include="Assets\Scripts\StatisticBonus.cs" />
-     <Compile Include="Assets\Scripts\UI\AttributesPanel.cs" />
      <Compile Include="Assets\Scripts\InputController.cs" />
      <Compile Include="Assets\Scripts\Items\ItemDatabase.cs" />
      <Compile Include="Assets\Scripts\UI\InventoryUIDetails.cs" />
@@ -87,8 +88,7 @@
      <Compile Include="Assets\Scripts\Questing\Quests\KillQuest.cs" />
      <Compile Include="Assets\Scripts\Items\IProjectileWeapon.cs" />
      <Compile Include="Assets\Scripts\TerrainGenerator.cs" />
-     <Compile Include="Assets\Scripts\Items\PickupItem.cs" />
-     <Compile Include="Assets\Scripts\DropTable.cs" />
+     <Compile Include="Assets\Scripts\UI\CharacterPanel.cs" />
      <None Include="Assets\Samples\Terrain Tools\0.1.0-preview\Terrain Assets\ThirdPartyNotices.txt" />
      <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
      <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Overlay.shader" />
