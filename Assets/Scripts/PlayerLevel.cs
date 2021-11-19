@@ -4,22 +4,23 @@ using UnityEngine;
 
 public class PlayerLevel : MonoBehaviour
 {
-    public int level;
-    public int currentExperience;
-    public int requiredExperience {get {return level * (level * 25);}}
+    public static int level;
+    public static  int currentExperience;
+    public static int requiredExperience {get {return level * (level * 25);}}
 
     // Start is called before the first frame update
     void Start()
     {
         CombatEvents.OnEnemyDeath += EnemyToExperience;
         level = 1;
+        GainExperience(1);
     }
 
-    public void EnemyToExperience(IEnemy enemy) {
+    public static void EnemyToExperience(IEnemy enemy) {
         GainExperience(enemy.experience);
     }
 
-    public void GainExperience(int amount) {
+    public static void GainExperience(int amount) {
         currentExperience += amount;
         while(currentExperience >= requiredExperience) {
             currentExperience -= requiredExperience;

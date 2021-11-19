@@ -15,19 +15,29 @@ public class CharacterPanel : MonoBehaviour
     [SerializeField] private TextMeshProUGUI playerAttributePrefab;
     [SerializeField] private Transform playerAttributePanel;
 
+    // Equipped Weapon
+    [SerializeField] private Sprite defaultWeaponSprite;
+    private PlayerWeaponController playerWeaponController;
+    [SerializeField] private TextMeshProUGUI weaponStatPrefab;
+    [SerializeField] private Transform weaponStatPanel;
+    [SerializeField] private TextMeshProUGUI weaponNameText;
+    [SerializeField] private Image weaponIcon;
+    private List<TextMeshProUGUI> weaponStatTexts = new List<TextMeshProUGUI>();
+
     // Start is called before the first frame update
     void Start()
     {
+        playerWeaponController = player.GetComponent<PlayerWeaponController>();
         UIEventHandler.OnPlayerStatsChanged += UpdateAttributes;
-        UIEventHandler.OnItemEquipped += EquipWeapon;
+        UIEventHandler.OnItemEquipped += UpdateEquippedWeapon;
         UIEventHandler.OnPlayerLevelChanged += UpdateLevel;
         InitializeAttributes();
     }
 
     void UpdateLevel() {
         Debug.Log("The player's level changed!");
-        this.levelText.text = player.playerLevel.level.ToString();
-        this.levelFill.fillAmount = (float)player.playerLevel.currentExperience / (float)player.playerLevel.requiredExperience;
+        this.levelText.text = PlayerLevel.level.ToString();
+        this.levelFill.fillAmount = (float)PlayerLevel.currentExperience / (float)PlayerLevel.requiredExperience;
     }
 
     void InitializeAttributes() {
@@ -44,7 +54,25 @@ public class CharacterPanel : MonoBehaviour
         }
     }
 
-    void EquipWeapon(Item item) {
-        
+    void UpdateEquippedWeapon(Item item) {
+        weaponIcon.sprite = Resources.Load<Sprite>("UI/Icons/Items/" + item.objectSlug);
+        weaponNameText.text = item.name;
+
+        for (int i = 0; i < item.statistics.Count; i++) {
+            weaponStatTexts.Add(Instantiate(weaponStatPrefab));
+            weaponStatTexts[i].transform.SetParent(weaponStatPanel);
+            weaponStatTexts[i].text = item.statistics[i].statName + ": " + item.statistics[i].GetFinalStatValue().ToString();
+        }
+    }
+
+    public void UnequipWeapon() {
+        weaponNameText.text = "Unarmed";
+        weaponIcon.sprite = defaultWeaponSprite;
+        for (int i = weaponStatTexts.Count-1; i >= 0; i--) {
+            TextMeshProUGUI last = weaponStatTexts[i];
+            weaponStatTexts.Remove(last);
+            Destroy(last.gameObject);
+        }
+        playerWeaponController.UnequipWeapon();
     }
 }

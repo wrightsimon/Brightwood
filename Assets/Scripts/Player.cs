@@ -11,12 +11,7 @@ public class Player : MonoBehaviour
     void Awake() {
         health = GetComponent<Health>();
         playerLevel = GetComponent<PlayerLevel>();
-        
         characterStats = new CharacterStats(10, 10, 10);
-    }
-
-    void Start() {
-        Debug.Log("Lander's level is: " + playerLevel.level);
     }
 
     void TakeDamage(int dmg) {

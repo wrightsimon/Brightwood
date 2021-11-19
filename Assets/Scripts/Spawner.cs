@@ -43,4 +43,10 @@ public class Spawner : MonoBehaviour
 
         spawnReady = false;
     }
+
+    private void OnDrawGizmos() {
+        Gizmos.color = Color.red;
+        Gizmos.DrawMesh(spawnee.GetComponent<MeshFilter>().sharedMesh, transform.position, Quaternion.identity, Vector2.one);
+        Gizmos.DrawIcon(transform.position, "Portal.png", true);
+    }
 }

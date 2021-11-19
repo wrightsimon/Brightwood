@@ -66,6 +66,7 @@
      <Compile Include="Assets\Scripts\Items\Arrow.cs" />
      <Compile Include="Assets\Scripts\Questing\KillGoal.cs" />
      <Compile Include="Assets\Scripts\Questing\QuestGoal.cs" />
+     <Compile Include="Assets\Scripts\UI\CharacterPanel.cs" />
      <Compile Include="Assets\Scripts\CharacterStats.cs" />
      <Compile Include="Assets\Scripts\PlayerLevel.cs" />
      <Compile Include="Assets\Scripts\Questing\QuestGiver.cs" />
@@ -88,7 +89,6 @@
      <Compile Include="Assets\Scripts\Questing\Quests\KillQuest.cs" />
      <Compile Include="Assets\Scripts\Items\IProjectileWeapon.cs" />
      <Compile Include="Assets\Scripts\TerrainGenerator.cs" />
-     <Compile Include="Assets\Scripts\UI\CharacterPanel.cs" />
      <None Include="Assets\Samples\Terrain Tools\0.1.0-preview\Terrain Assets\ThirdPartyNotices.txt" />
      <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
      <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Overlay.shader" />
