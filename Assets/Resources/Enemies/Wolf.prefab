@@ -974,7 +974,7 @@ Transform:
   m_GameObject: {fileID: 7621915773574011898}
   m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
   m_LocalPosition: {x: -0, y: 0, z: 0}
-  m_LocalScale: {x: 0.067664035, y: 0.067664035, z: 0.067664035}
+  m_LocalScale: {x: 0.6573241, y: 0.6573241, z: 0.6573241}
   m_Children:
   - {fileID: 7624015554974013822}
   m_Father: {fileID: 7625217599251744658}
@@ -989,13 +989,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7625217599251744658}
+  - component: {fileID: -3052966699172424110}
   - component: {fileID: 5499060037204152303}
   - component: {fileID: 6175158358470617482}
   - component: {fileID: 3097647100447727885}
   - component: {fileID: 5976079756959672164}
   - component: {fileID: 3643216845130175764}
   - component: {fileID: 5551750453787723246}
-  - component: {fileID: -3052966699172424110}
+  - component: {fileID: 734570898851997663}
   m_Layer: 0
   m_Name: Wolf
   m_TagString: Untagged
@@ -1021,6 +1022,14 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &-3052966699172424110
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7621918737037682816}
+  m_Mesh: {fileID: 4300000, guid: ae495434e84223e4986a98db34c5941a, type: 3}
 --- !u!95 &5499060037204152303
 Animator:
   serializedVersion: 3
@@ -1070,7 +1079,7 @@ BoxCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7621918737037682816}
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
   m_Size: {x: 0.23031616, y: 0.49408054, z: 0.6853943}
@@ -1121,14 +1130,19 @@ MonoBehaviour:
   agility: 15
   pickupItem: {fileID: 0}
   attackRate: 0
---- !u!33 &-3052966699172424110
-MeshFilter:
+--- !u!135 &734570898851997663
+SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7621918737037682816}
-  m_Mesh: {fileID: 4300000, guid: ae495434e84223e4986a98db34c5941a, type: 3}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.35
+  m_Center: {x: 0, y: 0.4, z: 0.4}
 --- !u!1 &7621944097323710596
 GameObject:
   m_ObjectHideFlags: 0

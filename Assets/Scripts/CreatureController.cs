@@ -94,9 +94,10 @@ public class CreatureController : MonoBehaviour
         isBusy = false;
     }
 
-    public IEnumerator Hate() {
+    public IEnumerator Hate(Collider other) {
         isBusy = true;
         _animator.SetTrigger("Hate");
+        transform.LookAt(other.transform.position);
         yield return new WaitForSeconds(_animator.GetCurrentAnimatorStateInfo(0).length+_animator.GetCurrentAnimatorStateInfo(0).normalizedTime);
         isBusy = false;
     }
@@ -109,6 +110,7 @@ public class CreatureController : MonoBehaviour
         }
 
         if (aggressive) {
+            transform.LookAt(other.transform.position);
             _agent.SetDestination(other.transform.position);
             _animator.SetBool(isWalkingHash, true);
             if (_agent.remainingDistance <= _agent.stoppingDistance) { 

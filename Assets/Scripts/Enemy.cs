@@ -18,12 +18,15 @@ public class Enemy : MonoBehaviour, IEnemy
     NavMeshAgent navMeshAgent;
     Health health;
     CharacterStats characterStats;
+    SphereCollider hitBox;
     
     int poweredDamage, toughenedDmg, agileAttackRate;
 
     void Awake() {
         navMeshAgent = GetComponent<NavMeshAgent>();
         health = GetComponent<Health>();
+        hitBox = GetComponent<SphereCollider>();
+        hitBox.enabled = false;
 
         characterStats = new CharacterStats(power, toughness, agility);
 
@@ -36,12 +39,12 @@ public class Enemy : MonoBehaviour, IEnemy
     }
 
     void Start() {
-        poweredDamage = 5 + (int)Mathf.Floor((toughness - 10)/2);
+        poweredDamage = 5 + (int)Mathf.Floor((power - 10)/2);
         attackRate = 2 / (100/agility);
     }
  
     public void Attack() {
-        //Debug.Log("I don't have an attack function yet!");
+        CreatureAttack();
     }   
 
     public void TakeDamage(int dmg) {
@@ -65,5 +68,17 @@ public class Enemy : MonoBehaviour, IEnemy
             PickupItem instance = Instantiate(pickupItem, transform.position, Quaternion.identity);
             instance.ItemDrop = item;
         }
+    }
+
+    void OnTriggerEnter(Collider other) {
+        if (other.GetComponent<Health>() != null) {
+            other.GetComponent<Health>().TakeDamage(poweredDamage);
+        }
+    }
+
+    IEnumerator CreatureAttack() {
+        hitBox.enabled = true;
+        yield return new WaitForSeconds(attackRate);
+        hitBox.enabled = false;
     }
 }

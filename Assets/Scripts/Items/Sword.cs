@@ -10,6 +10,7 @@ public class Sword : MonoBehaviour, IWeapon
 
     void Awake() {
         hitBox = GetComponent<BoxCollider>();
+        hitBox.enabled = false;
         characterStats = GameObject.Find("Lander").GetComponent<Player>().characterStats;
     }
 

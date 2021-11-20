@@ -9,6 +9,8 @@ public class Player : MonoBehaviour
     public PlayerLevel playerLevel;
 
     void Awake() {
+        Debug.Log("Calling the Player Awake function");
+
         health = GetComponent<Health>();
         playerLevel = GetComponent<PlayerLevel>();
         characterStats = new CharacterStats(10, 10, 10);

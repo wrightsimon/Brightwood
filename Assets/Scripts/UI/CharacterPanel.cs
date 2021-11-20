@@ -36,8 +36,8 @@ public class CharacterPanel : MonoBehaviour
 
     void UpdateLevel() {
         Debug.Log("The player's level changed!");
-        this.levelText.text = PlayerLevel.level.ToString();
-        this.levelFill.fillAmount = (float)PlayerLevel.currentExperience / (float)PlayerLevel.requiredExperience;
+        levelText.text = player.playerLevel.level.ToString();
+        levelFill.fillAmount = (float)player.playerLevel.currentExperience / (float)player.playerLevel.requiredExperience;
     }
 
     void InitializeAttributes() {
@@ -59,8 +59,8 @@ public class CharacterPanel : MonoBehaviour
         weaponNameText.text = item.name;
 
         for (int i = 0; i < item.statistics.Count; i++) {
-            weaponStatTexts.Add(Instantiate(weaponStatPrefab));
-            weaponStatTexts[i].transform.SetParent(weaponStatPanel);
+            weaponStatTexts.Add(Instantiate(weaponStatPrefab, weaponStatPanel));
+            //weaponStatTexts[i].transform.SetParent(weaponStatPanel);
             weaponStatTexts[i].text = item.statistics[i].statName + ": " + item.statistics[i].GetFinalStatValue().ToString();
         }
     }

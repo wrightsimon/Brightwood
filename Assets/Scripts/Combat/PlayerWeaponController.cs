@@ -20,7 +20,7 @@ public class PlayerWeaponController : MonoBehaviour
     public void EquipWeapon(Item itemToEquip) {
         GameObject playerHand = swordHand;
         if (equippedWeaponObject != null) {
-            characterStats.RemoveStatisticBonus(equippedWeaponObject.GetComponent<IWeapon>().stats);
+            UnequipWeapon();
             if (swordHand.transform.childCount >= 1)
                 Destroy(swordHand.transform.GetChild(0).gameObject);
             if (bowHand.transform.childCount >= 1)

@@ -18,6 +18,7 @@ public class InventoryUI : MonoBehaviour
     }
 
     public void ItemAdded(Item item) {
+        Debug.Log("An item has been added!");
         InventoryUIItem emptyItem = Instantiate(itemContainer, inventoryContent);
         emptyItem.SetItem(item);
         itemUIList.Add(emptyItem);

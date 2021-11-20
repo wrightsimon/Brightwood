@@ -5,6 +5,6 @@ using UnityEngine;
 public class HateCollider : MonoBehaviour
 {
     void OnTriggerStay(Collider other) {
-        transform.parent.gameObject.GetComponent<CreatureController>().Hate();
+        transform.parent.gameObject.GetComponent<CreatureController>().Hate(other);
     }
 }
