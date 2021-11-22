@@ -30,7 +30,7 @@ public class DoorController : MonoBehaviour
     {
         Vector3 openVector = new Vector3();
         openVector.Set(0, 90, 0);
-        child.transform.eulerAngles = openVector;
+        child.transform.localEulerAngles = openVector;
 
     }
 
@@ -38,6 +38,6 @@ public class DoorController : MonoBehaviour
     {
         Vector3 closeVector = new Vector3();
         closeVector.Set(0, 0, 0);
-        child.transform.eulerAngles = closeVector;
+        child.transform.localEulerAngles = closeVector;
     }
 }

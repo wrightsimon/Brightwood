@@ -8,6 +8,8 @@ public class Player : MonoBehaviour
     Health health;
     public PlayerLevel playerLevel;
 
+    public Vector3 target;
+
     void Awake() {
         Debug.Log("Calling the Player Awake function");
 
@@ -18,5 +20,19 @@ public class Player : MonoBehaviour
 
     void TakeDamage(int dmg) {
         health.TakeDamage(dmg);
+    }
+
+    void OnTriggerStay(Collider other) {
+        if (other.tag == "Enemy" || other.tag == "Interactable"){
+            target = other.transform.position;
+        }
+    }
+
+    void OnTriggerExit() {
+        target = Vector3.zero;
+    }
+
+    public void LookAtTarget() {
+        transform.LookAt(target);
     }
 }

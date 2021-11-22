@@ -9,8 +9,9 @@ public class InputController : MonoBehaviour
 {
     // declare reference variables
     Actions _input;
-    CharacterController _controller;
     Animator _animator;
+    CharacterController _controller;
+    Player _player;
     public Menu _menu;
     public Transform camTrans;
 
@@ -45,8 +46,9 @@ public class InputController : MonoBehaviour
     {
         // initially set reference variables
         _input = new Actions();
-        _controller = GetComponent<CharacterController>();
         _animator = GetComponent<Animator>();
+        _controller = GetComponent<CharacterController>();
+        _player = GetComponent<Player>();
 
         // set the parameter hash references
         isWalkingHash = Animator.StringToHash("IsWalking");
@@ -228,6 +230,8 @@ public class InputController : MonoBehaviour
 
     void Attack(InputAction.CallbackContext context)
     {
+        if (_player.target == Vector3.zero)
+            _player.LookAtTarget();
         _animator.SetTrigger("Attack");
     }
 
@@ -275,6 +279,8 @@ public class InputController : MonoBehaviour
     }
 
     void Interact(InputAction.CallbackContext context) {
+        if (_player.target != Vector3.zero)
+            _player.LookAtTarget();
         IsInteracting = context.ReadValueAsButton();
     }
 
@@ -287,7 +293,7 @@ public class InputController : MonoBehaviour
     }
 
     void OpenMenu(InputAction.CallbackContext context) {
-        _menu.gameObject.SetActive(true);
+        _menu.OpenMenu();
         SwitchToUI();
     }
 
@@ -297,7 +303,7 @@ public class InputController : MonoBehaviour
     }
 
     void CloseMenu(InputAction.CallbackContext context) {
-        _menu.gameObject.SetActive(false);
+        _menu.CloseMenu();
         SwitchOffUI();
     }
 

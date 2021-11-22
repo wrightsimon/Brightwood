@@ -44,7 +44,6 @@ public class UIEventHandler : MonoBehaviour
     }
 
     public static void PlayerLevelChanged() {
-        Debug.Log("The player's level has changed!");
         OnPlayerLevelChanged();
     }
 }

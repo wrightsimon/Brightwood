@@ -19,9 +19,7 @@ public class CharacterStats
     }
 
     public void AddStatisticBonus(List<BaseStatistic> statBonuses) {
-        Debug.Log("Beginning foreach loop!");
         foreach(BaseStatistic statBonus in statBonuses) {
-            Debug.Log("Attempting to add "+ statBonus.statName + " to Lander");
             GetStatistic(statBonus.statisticType).AddStatBonus(new StatisticBonus(statBonus.baseValue));
         }
     }

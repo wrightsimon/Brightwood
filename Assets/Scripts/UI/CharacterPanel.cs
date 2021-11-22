@@ -55,6 +55,7 @@ public class CharacterPanel : MonoBehaviour
     }
 
     void UpdateEquippedWeapon(Item item) {
+        RemoveAttributeTexts();
         weaponIcon.sprite = Resources.Load<Sprite>("UI/Icons/Items/" + item.objectSlug);
         weaponNameText.text = item.name;
 
@@ -68,11 +69,16 @@ public class CharacterPanel : MonoBehaviour
     public void UnequipWeapon() {
         weaponNameText.text = "Unarmed";
         weaponIcon.sprite = defaultWeaponSprite;
+        RemoveAttributeTexts();
+        playerWeaponController.UnequipWeapon();
+    }
+
+    void RemoveAttributeTexts() {
         for (int i = weaponStatTexts.Count-1; i >= 0; i--) {
             TextMeshProUGUI last = weaponStatTexts[i];
+            Debug.Log("Removing: " + last.ToString());
             weaponStatTexts.Remove(last);
             Destroy(last.gameObject);
         }
-        playerWeaponController.UnequipWeapon();
     }
 }

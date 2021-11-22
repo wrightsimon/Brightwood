@@ -8,6 +8,5 @@ public class StatisticBonus
 
     public StatisticBonus(int bonusValue) {
         this.bonusValue = bonusValue;
-        Debug.Log("New Stat bonus initiated.");
     }
 }

@@ -1165,10 +1165,12 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6206858900404968545}
+  - component: {fileID: 4205641010884208460}
   - component: {fileID: 7568357308496742249}
   - component: {fileID: 4192612099932558823}
-  - component: {fileID: 7901301115368782693}
   - component: {fileID: 5715867486601222805}
+  - component: {fileID: 5128254376488328665}
+  - component: {fileID: 7901301115368782693}
   - component: {fileID: 1446916227938510510}
   - component: {fileID: 971818841753799107}
   m_Layer: 0
@@ -1196,6 +1198,14 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &4205641010884208460
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6212455554398058349}
+  m_Mesh: {fileID: 4300000, guid: f788afae0bd523946aa0bf6d09835163, type: 3}
 --- !u!95 &7568357308496742249
 Animator:
   serializedVersion: 3
@@ -1223,7 +1233,7 @@ NavMeshAgent:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6212455554398058349}
   m_Enabled: 1
-  m_AgentTypeID: -1372625422
+  m_AgentTypeID: 0
   m_Radius: 0.5
   m_Speed: 3.5
   m_Acceleration: 8
@@ -1237,6 +1247,32 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!65 &5715867486601222805
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6212455554398058349}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 1, y: 1.661478, z: 2.3602965}
+  m_Center: {x: 0, y: 0.793272, z: 0.3736291}
+--- !u!135 &5128254376488328665
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6212455554398058349}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Center: {x: 0, y: 1.3, z: 1.4}
 --- !u!114 &7901301115368782693
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1252,19 +1288,6 @@ MonoBehaviour:
   afraid: 1
   aggressive: 0
   moveRange: 10
---- !u!65 &5715867486601222805
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6212455554398058349}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Size: {x: 1, y: 1.537467, z: 2.1122742}
-  m_Center: {x: 0, y: 0.7312665, z: 0.36408997}
 --- !u!114 &1446916227938510510
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1294,6 +1317,7 @@ MonoBehaviour:
   power: 11
   toughness: 11
   agility: 16
+  pickupItem: {fileID: 0}
   attackRate: 0
 --- !u!1 &6212477499139768881
 GameObject:

@@ -1628,6 +1628,7 @@ GameObject:
   - component: {fileID: -2793781337082553268}
   - component: {fileID: 5411366975559862029}
   - component: {fileID: 5584322616268545590}
+  - component: {fileID: 2079516235474573255}
   m_Layer: 8
   m_Name: Lander
   m_TagString: Player
@@ -1790,6 +1791,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerLevel: {fileID: 0}
+  target: {x: 0, y: 0, z: 0}
 --- !u!114 &5411366975559862029
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1816,6 +1818,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   level: 0
   currentExperience: 0
+--- !u!135 &2079516235474573255
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5962091721755857953}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.75
+  m_Center: {x: 0, y: 1, z: 0}
 --- !u!1 &6079730147610345095
 GameObject:
   m_ObjectHideFlags: 0
