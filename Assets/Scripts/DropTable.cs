@@ -7,7 +7,7 @@ public class DropTable
     public List<LootDrop> lootDrops;
 
     public Item GetDrop() {
-        int roll = Random.Range(0, 101);
+        int roll = Random.Range(0, 100);
         int weightSum = 0;
 
         foreach(LootDrop drop in lootDrops) {

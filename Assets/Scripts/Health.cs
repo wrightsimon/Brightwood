@@ -36,10 +36,10 @@ public class Health : MonoBehaviour
         }
     }
 
-    void Die() {
-        _animator.SetBool("IsDead", true);
-        GetComponent<Collider>().enabled = false;
-        this.enabled = false;
+    public void Die() {
+        _animator.SetBool("isDead", true);
+        //GetComponent<Collider>().enabled = false;
+        Destroy(this.gameObject, 5);
     }
 
     public int GetCurrentHealth() {

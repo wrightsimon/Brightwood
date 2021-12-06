@@ -15,6 +15,10 @@ public class DialogueTrigger : MonoBehaviour
     }
     
     public void ClearSentences() {
-        dialogue.sentences = null;
+        for (int i = dialogue.sentences.Count-1; i > 0; i--) {
+                dialogue.sentences.RemoveAt(i);
+        } 
+        dialogue.sentences[0] = "";
+        Debug.Log(dialogue.sentences.Count);
     }
 }

@@ -35,7 +35,7 @@ public class CharacterPanel : MonoBehaviour
     }
 
     void UpdateLevel() {
-        Debug.Log("The player's level changed!");
+        Debug.Log("The player's level changed! It is now level " + player.playerLevel.level.ToString());
         levelText.text = player.playerLevel.level.ToString();
         levelFill.fillAmount = (float)player.playerLevel.currentExperience / (float)player.playerLevel.requiredExperience;
     }
@@ -43,7 +43,7 @@ public class CharacterPanel : MonoBehaviour
     void InitializeAttributes() {
         for (int i = 0; i < player.characterStats.statistics.Count; i++) {
             playerAttributeTexts.Add(Instantiate(playerAttributePrefab));
-            playerAttributeTexts[i].transform.SetParent(playerAttributePanel);
+            playerAttributeTexts[i].transform.SetParent(playerAttributePanel, false);
         }
         UpdateAttributes();
     }

@@ -52,12 +52,14 @@ public class CreatureController : MonoBehaviour
         if (_animator.GetBool(isWalkingHash)) { CheckLocation(); }
         if (!isBusy) {
             int actionNum = Random.Range(1, 3);
+            //Debug.Log("actionNumber for " + name + ": " + actionNum);
             DoSomething(actionNum);
         }
     }
 
     // check distance from final location. If close, stop walking and become available.
     void CheckLocation() {
+        //Debug.Log(_agent.remainingDistance);
         if (_agent.remainingDistance < 0.1) {
             isBusy = false;
             _animator.SetBool(isWalkingHash, false);

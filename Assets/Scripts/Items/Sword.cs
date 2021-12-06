@@ -16,24 +16,25 @@ public class Sword : MonoBehaviour, IWeapon
 
     public void Attack() {
         Debug.Log(this.name + " attack!");
-        WeaponStrike();
+        StartCoroutine(WeaponStrike());
 
     }
 
     public void SpecialAttack() {
         Debug.Log(this.name + " special attack!");
-        WeaponStrike();
+        StartCoroutine(WeaponStrike());
     }
 
     void OnTriggerEnter(Collider other) {
         if (other.tag == "Enemy") {
+            Debug.Log("Prepare to hurt, " + other.name);
             other.GetComponent<IEnemy>().TakeDamage(characterStats.GetStatistic(BaseStatistic.BaseStatisticType.power).GetFinalStatValue());
         }
     }
     
     IEnumerator WeaponStrike() {
         hitBox.enabled = true;
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(1f);
         hitBox.enabled = false;
     }
 }

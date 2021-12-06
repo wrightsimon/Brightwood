@@ -13,6 +13,7 @@ public class PlayerWeaponController : MonoBehaviour
     CharacterStats characterStats;
 
     void Start() {
+        //Debug.Log("Initiating PlayerWeaponController");
         characterStats = GetComponent<Player>().characterStats;
         inputController = GetComponent<InputController>();
     }
@@ -51,6 +52,7 @@ public class PlayerWeaponController : MonoBehaviour
     }
 
     public void PerformWeaponAttack() {
+        Debug.Log(name + " is performing a weapon attack!");
         equippedWeaponInterface.Attack();
     }
 

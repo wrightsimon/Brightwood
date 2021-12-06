@@ -11,19 +11,22 @@ public class NPC : Interactable
 
     public override void Interact() {
         Debug.Log("Interacting with NPC");
+        FindObjectOfType<InputController>().setInteract(false);
+        if (IsTalkingNPC) {
+            BeginDialogue();
+        }
     }
 
     // To enter dialogue, check if object in collider is Player, then check if Player is 'interacting'
     void OnTriggerStay(Collider other) {
-        if (other.tag == "Player" && IsTalkingNPC == true) {
+        if (other.tag == "Player") {
             if (FindObjectOfType<InputController>().getInteractBroadcast()) {
-                BeginDialogue();
+                Interact();
             }
         }
     }
 
     void BeginDialogue() {
-        FindObjectOfType<InputController>().setInteract(false);
         FindObjectOfType<InputController>().SwitchToUI();
         _dialogue = GetComponent<DialogueTrigger>();
         _dialogue.TriggerDialogue();

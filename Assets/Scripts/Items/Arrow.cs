@@ -8,10 +8,14 @@ public class Arrow : MonoBehaviour
     float range = 20f;
     int damage = 4;
     Vector3 spawnPosition;
+    Cinemachine.CinemachineImpulseSource source;
 
     void Start() {
         GetComponent<Rigidbody>().AddForce(direction * 50f);
         spawnPosition = transform.position;
+
+        source = GetComponent<Cinemachine.CinemachineImpulseSource>();
+        source.GenerateImpulse(Camera.main.transform.forward);
     }
 
     void Update() {

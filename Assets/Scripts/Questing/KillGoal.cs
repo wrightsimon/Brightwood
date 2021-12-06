@@ -23,7 +23,8 @@ public class KillGoal : Goal
     }
 
     void EnemyDied(IEnemy enemy) {
-        if (enemy.ID == this.enemyID) {  
+        if (enemy.ID == this.enemyID) { 
+            Debug.Log("Detected enemy death: " + enemyID); 
             this.currentAmount++;
             Evaluate();
         }

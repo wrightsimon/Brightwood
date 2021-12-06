@@ -12,7 +12,9 @@ public class InputController : MonoBehaviour
     Animator _animator;
     CharacterController _controller;
     Player _player;
+    PlayerWeaponController _playerWeaponController;
     public Menu _menu;
+    public GameObject MainCamera;
     public Transform camTrans;
 
     int isWalkingHash;
@@ -49,6 +51,7 @@ public class InputController : MonoBehaviour
         _animator = GetComponent<Animator>();
         _controller = GetComponent<CharacterController>();
         _player = GetComponent<Player>();
+        _playerWeaponController = GetComponent<PlayerWeaponController>();
 
         // set the parameter hash references
         isWalkingHash = Animator.StringToHash("IsWalking");
@@ -230,9 +233,10 @@ public class InputController : MonoBehaviour
 
     void Attack(InputAction.CallbackContext context)
     {
-        if (_player.target == Vector3.zero)
+        if (_player.target != null)
             _player.LookAtTarget();
         _animator.SetTrigger("Attack");
+        _playerWeaponController.PerformWeaponAttack();
     }
 
     void Aim()
@@ -279,7 +283,7 @@ public class InputController : MonoBehaviour
     }
 
     void Interact(InputAction.CallbackContext context) {
-        if (_player.target != Vector3.zero)
+        if (_player.target != null)
             _player.LookAtTarget();
         IsInteracting = context.ReadValueAsButton();
     }

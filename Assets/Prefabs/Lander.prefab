@@ -134,7 +134,7 @@ CapsuleCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 425803887479034201}
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_Enabled: 1
   m_Radius: 0.00039712962
   m_Height: 0.0022271734
@@ -211,7 +211,7 @@ CapsuleCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 487511817963289392}
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_Enabled: 1
   m_Radius: 0.00056556764
   m_Height: 0.00307712
@@ -317,7 +317,7 @@ CapsuleCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 816155446822983766}
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_Enabled: 1
   m_Radius: 0.0008360965
   m_Height: 0.004135566
@@ -394,7 +394,7 @@ CapsuleCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1386810469599089021}
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_Enabled: 1
   m_Radius: 0.00068141357
   m_Height: 0.00344447
@@ -624,7 +624,7 @@ CapsuleCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1800235490790074406}
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_Enabled: 1
   m_Radius: 0.0005937323
   m_Height: 0.0027323307
@@ -670,7 +670,7 @@ CapsuleCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2300545181814948767}
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_Enabled: 1
   m_Radius: 0.0007461312
   m_Height: 0.003970658
@@ -875,7 +875,7 @@ CapsuleCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2851348850894708841}
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_Enabled: 1
   m_Radius: 0.0008360965
   m_Height: 0.004135566
@@ -921,7 +921,7 @@ CapsuleCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2933581576899389018}
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_Enabled: 1
   m_Radius: 0.0005937323
   m_Height: 0.0027323307
@@ -967,7 +967,7 @@ CapsuleCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3058841526044740573}
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_Enabled: 1
   m_Radius: 0.0007461312
   m_Height: 0.003970658
@@ -1043,7 +1043,7 @@ CapsuleCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3273328066969389980}
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_Enabled: 1
   m_Radius: 0.00056556764
   m_Height: 0.00307712
@@ -1621,6 +1621,7 @@ GameObject:
   - component: {fileID: 1087169253377021153}
   - component: {fileID: 6808583937504725410}
   - component: {fileID: 6808583937504725409}
+  - component: {fileID: 2079516235474573255}
   - component: {fileID: 6808583937504725413}
   - component: {fileID: 6808583937504725411}
   - component: {fileID: 4657742991434295660}
@@ -1628,7 +1629,6 @@ GameObject:
   - component: {fileID: -2793781337082553268}
   - component: {fileID: 5411366975559862029}
   - component: {fileID: 5584322616268545590}
-  - component: {fileID: 2079516235474573255}
   m_Layer: 8
   m_Name: Lander
   m_TagString: Player
@@ -1682,7 +1682,7 @@ CharacterController:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Height: 1.55
+  m_Height: 1.5
   m_Radius: 0.15
   m_SlopeLimit: 45
   m_StepOffset: 0.3
@@ -1719,6 +1719,19 @@ MonoBehaviour:
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!135 &2079516235474573255
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5962091721755857953}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 1.5
+  m_Center: {x: 0, y: 1, z: 1}
 --- !u!114 &6808583937504725413
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1750,7 +1763,7 @@ MonoBehaviour:
   speed: 5
   rotateSpeed: 0.1
   runMultiplier: 2
-  jumpHeight: 0.5
+  jumpHeight: 0.25
 --- !u!114 &4657742991434295660
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1791,7 +1804,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerLevel: {fileID: 0}
-  target: {x: 0, y: 0, z: 0}
+  target: {fileID: 0}
 --- !u!114 &5411366975559862029
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1818,19 +1831,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   level: 0
   currentExperience: 0
---- !u!135 &2079516235474573255
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5962091721755857953}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 1
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.75
-  m_Center: {x: 0, y: 1, z: 0}
 --- !u!1 &6079730147610345095
 GameObject:
   m_ObjectHideFlags: 0
@@ -2028,7 +2028,7 @@ CapsuleCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6897531095154169538}
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_Enabled: 1
   m_Radius: 0.00039712962
   m_Height: 0.0022271734
@@ -2381,7 +2381,7 @@ CapsuleCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8666396764810460081}
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_Enabled: 1
   m_Radius: 0.00068141357
   m_Height: 0.00344447
