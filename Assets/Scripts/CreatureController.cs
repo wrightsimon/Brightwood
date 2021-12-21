@@ -51,9 +51,9 @@ public class CreatureController : MonoBehaviour
         // if walking, check if at final location
         if (_animator.GetBool(isWalkingHash)) { CheckLocation(); }
         if (!isBusy) {
-            int actionNum = Random.Range(1, 3);
+            //int actionNum = Random.Range(1, 3);
             //Debug.Log("actionNumber for " + name + ": " + actionNum);
-            DoSomething(actionNum);
+            MoveSomewhere();
         }
     }
 

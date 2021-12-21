@@ -23,8 +23,8 @@ public class Bow : MonoBehaviour, IWeapon, IProjectileWeapon
     }
 
     public void ShootProjectile() {
-        Arrow arrowInstance = (Arrow)Instantiate(arrow, projectileSpawn.position, projectileSpawn.rotation);
-        arrowInstance.direction = projectileSpawn.forward;
+        Arrow arrowInstance = (Arrow)Instantiate(arrow, projectileSpawn.position, Quaternion.LookRotation(projectileSpawn.right, projectileSpawn.forward));
+        arrowInstance.direction = projectileSpawn.right;
     }
     
 }

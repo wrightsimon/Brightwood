@@ -12,6 +12,7 @@ public class Enemy : MonoBehaviour, IEnemy
     public int enemyID;
     public int  power, toughness, agility;
     public int experience { get; set; }
+    [SerializeField]
     public DropTable dropTable;
     public PickupItem pickupItem;
     public float attackRate;
@@ -30,13 +31,6 @@ public class Enemy : MonoBehaviour, IEnemy
         hitBox.enabled = false;
 
         characterStats = new CharacterStats(power, toughness, agility);
-
-        dropTable = new DropTable();
-        dropTable.lootDrops = new List<LootDrop> {
-            new LootDrop("sword", 25),
-            new LootDrop("bow", 25),
-            new LootDrop("potion_log", 25)
-        };
     }
 
     void Start() {

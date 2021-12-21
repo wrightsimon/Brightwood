@@ -508,7 +508,7 @@ Transform:
   m_GameObject: {fileID: 7621302200075541486}
   m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
   m_LocalPosition: {x: -0, y: 0, z: 0}
-  m_LocalScale: {x: 0.6573241, y: 0.6573241, z: 0.6573241}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_Children: []
   m_Father: {fileID: 7625217599251744658}
   m_RootOrder: 1
@@ -974,7 +974,7 @@ Transform:
   m_GameObject: {fileID: 7621915773574011898}
   m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
   m_LocalPosition: {x: -0, y: 0, z: 0}
-  m_LocalScale: {x: 0.6573241, y: 0.6573241, z: 0.6573241}
+  m_LocalScale: {x: 0.06766, y: 0.06766, z: 0.06766}
   m_Children:
   - {fileID: 7624015554974013822}
   m_Father: {fileID: 7625217599251744658}
@@ -1058,8 +1058,8 @@ NavMeshAgent:
   m_GameObject: {fileID: 7621918737037682816}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 0.5
-  m_Speed: 3.5
+  m_Radius: 1
+  m_Speed: 2.66
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -1067,7 +1067,7 @@ NavMeshAgent:
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 2
+  m_Height: 1
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -1079,7 +1079,7 @@ BoxCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7621918737037682816}
   m_Material: {fileID: 0}
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
   m_Size: {x: 0.23031616, y: 0.49408054, z: 0.6853943}
@@ -1138,10 +1138,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cda038f07ed0f784b9587cf2330fc79c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyID: 1
+  enemyID: 9
   power: 12
   toughness: 12
   agility: 15
+  dropTable:
+    lootDrops: []
   pickupItem: {fileID: 4558796471655521040, guid: e7e1620b70586dd49baf4f1baacc9eb7, type: 3}
   attackRate: 0
 --- !u!1 &7621944097323710596

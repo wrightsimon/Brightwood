@@ -1234,8 +1234,8 @@ NavMeshAgent:
   m_GameObject: {fileID: 6212455554398058349}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 0.5
-  m_Speed: 3.5
+  m_Radius: 1
+  m_Speed: 3.33
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -1243,7 +1243,7 @@ NavMeshAgent:
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 2
+  m_Height: 1
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -1255,7 +1255,7 @@ BoxCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6212455554398058349}
   m_Material: {fileID: 0}
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
   m_Size: {x: 1, y: 0.98806894, z: 2.3602965}
@@ -1301,7 +1301,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   healthBar: {fileID: 0}
-  maxHealth: 100
+  maxHealth: 4
 --- !u!114 &971818841753799107
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1314,10 +1314,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cda038f07ed0f784b9587cf2330fc79c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyID: 0
+  enemyID: 8
   power: 11
   toughness: 11
   agility: 16
+  dropTable:
+    lootDrops:
+    - itemSlug: stag_antlers
+      weight: 25
   pickupItem: {fileID: 4558796471655521040, guid: e7e1620b70586dd49baf4f1baacc9eb7, type: 3}
   attackRate: 0
 --- !u!1 &6212477499139768881

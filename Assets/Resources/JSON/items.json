@@ -56,5 +56,37 @@
       "itemType": "Consumable",
       "actionName": "Drink",
       "itemModifier": 0
+    },
+    {
+      "objectSlug": "fox_tail",
+      "name":"Fox Tail",
+      "description": "A tail from a fox. I hope this can be of use to someone.",
+      "itemType": "Consumable",
+      "actionName": "Destroy",
+      "itemModifier": 0
+    },
+    {
+      "objectSlug": "rabbits_foot",
+      "name": "Rabbit's Foot",
+      "description": "The foot of a rabbit. I hear they're lucky!",
+      "itemType": "Consumable",
+      "actionName": "Destroy",
+      "itemModifier": 0
+    },
+    {
+      "objectSlug": "moose_head",
+      "name": "Moose Head",
+      "description": "A pristine moose head. This would make a nice trophy.",
+      "itemType": "Consumable",
+      "actionName": "Destroy",
+      "itemModifier": 0
+    },
+    {
+      "objectSlug": "stag_antlers",
+      "name": "Stag Antlers",
+      "description": "A pair of stag antlers.",
+      "itemType": "Consumable",
+      "actionName": "Destroy",
+      "itemModifier": 0
     }
   ]

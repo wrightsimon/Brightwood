@@ -4,10 +4,23 @@ using UnityEngine;
 
 public class NPC : Interactable
 {
-    public bool IsWalkingNPC;
-    public bool IsTalkingNPC;
+    [SerializeField]
+    public bool IsWalkingNPC = false;
+    [SerializeField]
+    bool IsTalkingNPC = false;
 
     DialogueTrigger _dialogue;
+    public CreatureController _controller;
+
+    void Awake() {
+        _controller = GetComponent<CreatureController>();
+    }
+
+    void Start() {
+        if (!IsWalkingNPC) {
+            _controller.enabled = false;
+        }
+    }
 
     public override void Interact() {
         Debug.Log("Interacting with NPC");

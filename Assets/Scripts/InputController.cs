@@ -15,12 +15,14 @@ public class InputController : MonoBehaviour
     PlayerWeaponController _playerWeaponController;
     public Menu _menu;
     public GameObject MainCamera;
+    public GameObject aimCamera;
     public Transform camTrans;
 
     int isWalkingHash;
     int isRunningHash;
     int weaponDrawnHash;
     int isAimingHash;
+    int isJumpingHash;
 
     public float speed = 6.0f;
     public float rotateSpeed = 1.0f;
@@ -58,6 +60,7 @@ public class InputController : MonoBehaviour
         isRunningHash = Animator.StringToHash("IsRunning");
         weaponDrawnHash = Animator.StringToHash("WeaponDrawn");
         isAimingHash = Animator.StringToHash("IsAiming");
+        isJumpingHash = Animator.StringToHash("IsJumping");
 
         // set the player input callbacks
         _input.Player.Move.started += OnMovementInput;
@@ -103,6 +106,7 @@ public class InputController : MonoBehaviour
         if (isJumpPressed) {
             Jump();
         }
+        //Aim();
     }
 
     void OnMovementInput(InputAction.CallbackContext ctx)
@@ -136,6 +140,7 @@ public class InputController : MonoBehaviour
         bool isWalking = _animator.GetBool(isWalkingHash);
         bool isRunning = _animator.GetBool(isRunningHash);
         bool isAiming = _animator.GetBool(isAimingHash);
+        bool isJumping = _animator.GetBool(isJumpingHash);
 
         if (_animator.GetLayerWeight(1) == 1) 
         {
@@ -169,10 +174,14 @@ public class InputController : MonoBehaviour
         }
 
         //Jump if jump is pressed
-        if (isJumpPressed && _controller.isGrounded)
+        if (isJumpPressed)
         {
-            _animator.SetTrigger("Jump");
-            _animator.ResetTrigger("Jump");
+            _animator.SetBool(isJumpingHash, true);
+        }
+
+        // stop jumping if landed
+        if (_controller.velocity.y <= 0) {
+            _animator.SetBool(isJumpingHash, false);
         }
 
         // start aiming is aim is pressed
@@ -241,7 +250,11 @@ public class InputController : MonoBehaviour
 
     void Aim()
     {
-
+        if (isAimPressed) {
+            aimCamera.SetActive(true);
+        } else {
+            aimCamera.SetActive(false);
+        }
     } 
 
     void DrawSword(InputAction.CallbackContext ctx)

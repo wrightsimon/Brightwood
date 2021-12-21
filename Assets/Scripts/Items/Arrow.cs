@@ -11,7 +11,7 @@ public class Arrow : MonoBehaviour
     Cinemachine.CinemachineImpulseSource source;
 
     void Start() {
-        GetComponent<Rigidbody>().AddForce(direction * 50f);
+        GetComponent<Rigidbody>().AddForce(direction * 500f);
         spawnPosition = transform.position;
 
         source = GetComponent<Cinemachine.CinemachineImpulseSource>();

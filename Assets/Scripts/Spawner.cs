@@ -11,12 +11,22 @@ public class Spawner : MonoBehaviour
 
     bool spawnReady;
     float currentTime;
+    float distanceFromPlayer;
+    float minSpawnDistance = 100f;
+    float maxSpawnDistance = 150f;
+    Player player;
 
     // Start is called before the first frame update
     void Start()
     {
-        Spawn();
-        currentTime = respawnDelay;
+        player = FindObjectOfType<Player>();
+        distanceFromPlayer = Vector3.Distance(transform.position, player.transform.position);
+        if (distanceFromPlayer > minSpawnDistance && distanceFromPlayer <= maxSpawnDistance) {
+            Spawn();
+            currentTime = respawnDelay;
+        } else {
+            Respawn();
+        }
     }
 
     // Update is called once per frame
@@ -25,7 +35,10 @@ public class Spawner : MonoBehaviour
         if (spawnReady) {
             currentTime -= Time.deltaTime;
             if (currentTime <= 0) {
-                Spawn();
+                distanceFromPlayer = Vector3.Distance(transform.position, player.transform.position);
+                if (distanceFromPlayer > minSpawnDistance && distanceFromPlayer <= maxSpawnDistance) {
+                    Spawn();
+                }
             }
         }
     }
@@ -38,7 +51,7 @@ public class Spawner : MonoBehaviour
 
     void Spawn() 
     {
-        IEnemy instance = Instantiate(spawnee, transform.position, Quaternion.identity).GetComponent<IEnemy>();
+        IEnemy instance = Instantiate(spawnee, transform.position, Quaternion.identity, this.transform).GetComponent<IEnemy>();
         instance.spawner = this;
 
         spawnReady = false;

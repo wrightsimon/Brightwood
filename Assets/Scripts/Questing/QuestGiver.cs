@@ -21,10 +21,14 @@ public class QuestGiver : NPC
 
     void Awake() {
         dialogueTrigger = GetComponent<DialogueTrigger>();
+        _controller = GetComponent<CreatureController>();
     }
 
     void Start() {
         questManager = GameObject.Find("QuestManager");
+        if (!IsWalkingNPC) {
+            _controller.enabled = false;
+        }
     }
 
     public override void Interact() { 

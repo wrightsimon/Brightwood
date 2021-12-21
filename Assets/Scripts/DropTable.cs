@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[System.Serializable]
 public class DropTable 
 {
     public List<LootDrop> lootDrops;
@@ -20,6 +21,7 @@ public class DropTable
     }
 }
 
+[System.Serializable]
 public class LootDrop 
 {
     public string itemSlug;

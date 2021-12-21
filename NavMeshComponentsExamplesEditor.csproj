@@ -298,6 +298,9 @@
  <Reference Include="Unity.Analytics.Tracker">
  <HintPath>C:/Users/wrigh/Documents/Unity/Unity3D/CIS-440-Project/Library/PackageCache/com.unity.analytics@3.6.11/Unity.Analytics.Tracker.dll</HintPath>
  </Reference>
+ <Reference Include="Newtonsoft.Json">
+ <HintPath>C:/Users/wrigh/Documents/Unity/Unity3D/CIS-440-Project/Assets/UnityPackages/JsonNet-Lite/Newtonsoft.Json.dll</HintPath>
+ </Reference>
  <Reference Include="ICSharpCode.NRefactory">
  <HintPath>C:/Users/wrigh/Documents/Unity/Unity3D/CIS-440-Project/Library/PackageCache/com.unity.render-pipelines.core@10.6.0/Editor/ShaderGenerator/ICSharpCode.NRefactory.dll</HintPath>
  </Reference>
