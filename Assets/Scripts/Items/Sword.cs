@@ -37,4 +37,5 @@ public class Sword : MonoBehaviour, IWeapon
         yield return new WaitForSeconds(1f);
         hitBox.enabled = false;
     }
+
 }

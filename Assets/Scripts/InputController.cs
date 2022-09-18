@@ -43,6 +43,8 @@ public class InputController : MonoBehaviour
     float turnSmoothVelocity;
     float gravity = -9.81f;
     bool IsInteracting;
+    public float maxComboTime = 0.2f;
+    public float currentComboTime;
 
     private bool interactBroadcast;
 
@@ -75,6 +77,7 @@ public class InputController : MonoBehaviour
         _input.Player.Aim.started += OnAimInput;
         _input.Player.Aim.canceled += OnAimInput;
         _input.Player.Aim.performed += OnAimInput;
+        _input.Player.Dodge.performed += Dodge;
         _input.Player.Attack.performed += Attack;
         _input.Player.DrawSword.performed += DrawSword;
         _input.Player.DrawBow.performed += DrawBow;
@@ -106,7 +109,11 @@ public class InputController : MonoBehaviour
         if (isJumpPressed) {
             Jump();
         }
-        //Aim();
+        
+        currentComboTime -= Time.deltaTime;
+        if (currentComboTime <= 0) {
+            _animator.SetInteger("comboCounter", 0);
+        }
     }
 
     void OnMovementInput(InputAction.CallbackContext ctx)
@@ -240,12 +247,20 @@ public class InputController : MonoBehaviour
 
     }
 
+    void Dodge(InputAction.CallbackContext context) 
+    {
+        _animator.SetTrigger("Roll");
+    }
+
     void Attack(InputAction.CallbackContext context)
     {
         if (_player.target != null)
             _player.LookAtTarget();
         _animator.SetTrigger("Attack");
-        _playerWeaponController.PerformWeaponAttack();
+        if (_playerWeaponController.GetEquippedWeaponInterface() != null) 
+            {
+                _playerWeaponController.PerformWeaponAttack();
+            }
     }
 
     void Aim()

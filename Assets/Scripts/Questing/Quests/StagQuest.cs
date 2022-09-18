@@ -16,7 +16,7 @@ public class StagQuest : Quest
 
         // Create the quest goals
         goals = new List<Goal>();
-        goals.Add(new CollectionGoal(this, "stagantlers", description, false, 0, 1));
+        goals.Add(new CollectionGoal(this, "stag_antlers", description, false, 0, 1));
 
         // Initialize all quest goals
         goals.ForEach(goal => goal.Init());

@@ -1,60 +1,43 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 11.00
 # Visual Studio 2010
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp", "Assembly-CSharp.csproj", "{2FF73592-31C2-D17C-6C68-543364597C9D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp", "Assembly-CSharp.csproj", "{9235f72f-c231-7cd1-6c68-543364597c9d}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NavMeshComponentsTestsPlaymode", "NavMeshComponentsTestsPlaymode.csproj", "{D63342A1-77ED-57CF-6A3A-55B235A6F106}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NavMeshComponentsTestsPlaymode", "NavMeshComponentsTestsPlaymode.csproj", "{a14233d6-ed77-cf57-6a3a-55b235a6f106}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NavMeshComponentsExamples", "NavMeshComponentsExamples.csproj", "{7E5E8E16-25E5-253D-A5DB-9D0F78F7D15D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NavMeshComponentsExamples", "NavMeshComponentsExamples.csproj", "{168e5e7e-e525-3d25-a5db-9d0f78f7d15d}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NavMeshComponents", "NavMeshComponents.csproj", "{4621D856-C916-21D7-3E2B-FFFD0BA63557}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NavMeshComponents", "NavMeshComponents.csproj", "{56d82146-16c9-d721-3e2b-fffd0ba63557}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NavMeshComponentsTestsEditmode", "NavMeshComponentsTestsEditmode.csproj", "{C4AF7419-4A81-4F10-A90B-377CCD20F6BD}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NavMeshComponentsTestsEditmode", "NavMeshComponentsTestsEditmode.csproj", "{1974afc4-814a-104f-a90b-377ccd20f6bd}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NavMeshComponentsEditor", "NavMeshComponentsEditor.csproj", "{9175F291-909F-43FD-A0F6-9632F901C52A}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NavMeshComponentsEditor", "NavMeshComponentsEditor.csproj", "{91f27591-9f90-fd43-a0f6-9632f901c52a}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp-Editor", "Assembly-CSharp-Editor.csproj", "{6590A605-E35B-3FF4-2965-47726CC96C46}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp-Editor", "Assembly-CSharp-Editor.csproj", "{05a69065-5be3-f43f-2965-47726cc96c46}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NavMeshComponentsExamplesEditor", "NavMeshComponentsExamplesEditor.csproj", "{541BF7FB-BF73-5475-5A6F-17C2705DDFD9}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NavMeshComponentsExamplesEditor", "NavMeshComponentsExamplesEditor.csproj", "{fbf71b54-73bf-7554-5a6f-17c2705ddfd9}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
-		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{2FF73592-31C2-D17C-6C68-543364597C9D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{2FF73592-31C2-D17C-6C68-543364597C9D}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{2FF73592-31C2-D17C-6C68-543364597C9D}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{2FF73592-31C2-D17C-6C68-543364597C9D}.Release|Any CPU.Build.0 = Release|Any CPU
-		{D63342A1-77ED-57CF-6A3A-55B235A6F106}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{D63342A1-77ED-57CF-6A3A-55B235A6F106}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{D63342A1-77ED-57CF-6A3A-55B235A6F106}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{D63342A1-77ED-57CF-6A3A-55B235A6F106}.Release|Any CPU.Build.0 = Release|Any CPU
-		{7E5E8E16-25E5-253D-A5DB-9D0F78F7D15D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{7E5E8E16-25E5-253D-A5DB-9D0F78F7D15D}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{7E5E8E16-25E5-253D-A5DB-9D0F78F7D15D}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{7E5E8E16-25E5-253D-A5DB-9D0F78F7D15D}.Release|Any CPU.Build.0 = Release|Any CPU
-		{4621D856-C916-21D7-3E2B-FFFD0BA63557}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{4621D856-C916-21D7-3E2B-FFFD0BA63557}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{4621D856-C916-21D7-3E2B-FFFD0BA63557}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{4621D856-C916-21D7-3E2B-FFFD0BA63557}.Release|Any CPU.Build.0 = Release|Any CPU
-		{C4AF7419-4A81-4F10-A90B-377CCD20F6BD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{C4AF7419-4A81-4F10-A90B-377CCD20F6BD}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{C4AF7419-4A81-4F10-A90B-377CCD20F6BD}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{C4AF7419-4A81-4F10-A90B-377CCD20F6BD}.Release|Any CPU.Build.0 = Release|Any CPU
-		{9175F291-909F-43FD-A0F6-9632F901C52A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{9175F291-909F-43FD-A0F6-9632F901C52A}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{9175F291-909F-43FD-A0F6-9632F901C52A}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{9175F291-909F-43FD-A0F6-9632F901C52A}.Release|Any CPU.Build.0 = Release|Any CPU
-		{6590A605-E35B-3FF4-2965-47726CC96C46}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{6590A605-E35B-3FF4-2965-47726CC96C46}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{6590A605-E35B-3FF4-2965-47726CC96C46}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{6590A605-E35B-3FF4-2965-47726CC96C46}.Release|Any CPU.Build.0 = Release|Any CPU
-		{541BF7FB-BF73-5475-5A6F-17C2705DDFD9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{541BF7FB-BF73-5475-5A6F-17C2705DDFD9}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{541BF7FB-BF73-5475-5A6F-17C2705DDFD9}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{541BF7FB-BF73-5475-5A6F-17C2705DDFD9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9235f72f-c231-7cd1-6c68-543364597c9d}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9235f72f-c231-7cd1-6c68-543364597c9d}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{a14233d6-ed77-cf57-6a3a-55b235a6f106}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{a14233d6-ed77-cf57-6a3a-55b235a6f106}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{168e5e7e-e525-3d25-a5db-9d0f78f7d15d}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{168e5e7e-e525-3d25-a5db-9d0f78f7d15d}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{56d82146-16c9-d721-3e2b-fffd0ba63557}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{56d82146-16c9-d721-3e2b-fffd0ba63557}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1974afc4-814a-104f-a90b-377ccd20f6bd}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1974afc4-814a-104f-a90b-377ccd20f6bd}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{91f27591-9f90-fd43-a0f6-9632f901c52a}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{91f27591-9f90-fd43-a0f6-9632f901c52a}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{05a69065-5be3-f43f-2965-47726cc96c46}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{05a69065-5be3-f43f-2965-47726cc96c46}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{fbf71b54-73bf-7554-5a6f-17c2705ddfd9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{fbf71b54-73bf-7554-5a6f-17c2705ddfd9}.Debug|Any CPU.Build.0 = Debug|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

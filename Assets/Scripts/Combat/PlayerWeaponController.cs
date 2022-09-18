@@ -18,6 +18,10 @@ public class PlayerWeaponController : MonoBehaviour
         inputController = GetComponent<InputController>();
     }
 
+    void Update() {
+
+    }
+
     public void EquipWeapon(Item itemToEquip) {
         GameObject playerHand = swordHand;
         if (equippedWeaponObject != null) {
@@ -58,5 +62,9 @@ public class PlayerWeaponController : MonoBehaviour
 
     public void PerformSpecialAttack() {
         equippedWeaponInterface.SpecialAttack();
+    }
+
+    public IWeapon GetEquippedWeaponInterface() {
+        return equippedWeaponInterface;
     }
 }
